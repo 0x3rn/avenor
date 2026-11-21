@@ -14,11 +14,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Avenor — Digital Product Intelligence",
+    default: "Avenor — Traffic, cloud costs, and uptime in one place",
     template: "%s | Avenor",
   },
   description:
-    "A clearer view of every digital product you run. Connect analytics, search visibility, cloud costs, backend health, and reliability around your logical products and environments.",
+    "See traffic, search clicks, cloud costs, database usage, deploys, and uptime for every website and app you run—in one read-only dashboard.",
+  openGraph: {
+    title: "Avenor — Traffic, cloud costs, and uptime in one place",
+    description:
+      "Connect your analytics, cloud billing, database, and hosting accounts in read-only mode to see every website and app on one clear page.",
+    type: "website",
+    siteName: "Avenor",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

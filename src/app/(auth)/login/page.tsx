@@ -15,8 +15,17 @@ export default function LoginPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
-    setLoading(true);
 
+    if (!email.trim().includes("@")) {
+      setErrorMessage("That email address is missing an @. Check it and try again.");
+      return;
+    }
+    if (!password) {
+      setErrorMessage("Enter your password to sign in.");
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/signin", {
         method: "POST",
@@ -26,14 +35,19 @@ export default function LoginPage() {
 
       const payload = await res.json();
       if (!res.ok) {
-        setErrorMessage(payload?.error?.message ?? "Unable to sign in with those credentials.");
+        setErrorMessage(
+          payload?.error?.message ??
+            "We couldn't sign you in with that email and password. Check them and try again.",
+        );
         setLoading(false);
         return;
       }
 
       window.location.assign("/dashboard");
     } catch {
-      setErrorMessage("Network error while signing in. Please verify your connection and retry.");
+      setErrorMessage(
+        "We couldn't reach Avenor right now. Check your internet connection and try again.",
+      );
       setLoading(false);
     }
   }
@@ -41,9 +55,9 @@ export default function LoginPage() {
   return (
     <AuthShell
       variant="login"
-      eyebrow="WORKSPACE ACCESS"
+      eyebrow="Sign in"
       title="Sign in to Avenor"
-      subtitle="Enter your credentials to open your product portfolio, intelligence domains, and operational alerts."
+      subtitle="Enter your email and password to open your workspace."
       footerSlot={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>New to Avenor?</span>
@@ -53,12 +67,10 @@ export default function LoginPage() {
         </div>
       }
     >
-      {errorMessage ? (
-        <ErrorState title="Sign-in failed" message={errorMessage} code="UNAUTHENTICATED" />
-      ) : null}
+      {errorMessage ? <ErrorState title="Could not sign in" message={errorMessage} /> : null}
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <FormField id="login-email" label="Work email" required>
+        <FormField id="login-email" label="Email address" required>
           <TextInput
             id="login-email"
             name="email"
@@ -73,7 +85,7 @@ export default function LoginPage() {
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="login-password" className="text-[13.5px] font-medium text-[#17243A]">
+            <label htmlFor="login-password" className="text-[14px] font-medium text-[#17243A]">
               Password
               <span className="text-[#BF4256] ml-1" aria-hidden="true">
                 *
@@ -81,7 +93,7 @@ export default function LoginPage() {
             </label>
             <Link
               href="/forgot-password"
-              className="text-[13px] font-medium text-[#5157D9] hover:text-[#4047BD] no-underline"
+              className="text-[14px] font-medium text-[#5157D9] hover:text-[#4047BD] no-underline"
             >
               Forgot password?
             </Link>

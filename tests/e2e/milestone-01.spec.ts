@@ -27,7 +27,7 @@ test.describe("Milestone 01 — Signal Atlas E2E Journey & Multi-Viewport Verifi
     await page.goto("/");
     await expect(
       page.getByRole("heading", {
-        name: /Every signal behind every product you run\. Organized by product, not provider\./i,
+        name: /See traffic, cloud costs, and uptime for every website and app you run\./i,
       }),
     ).toBeVisible();
     await expect(

@@ -37,7 +37,10 @@ export default function SignupPage() {
 
       const payload = await res.json();
       if (!res.ok) {
-        setErrorMessage(payload?.error?.message ?? "Unable to create account.");
+        setErrorMessage(
+          payload?.error?.message ??
+            "We couldn't create your account. Check the fields below and try again.",
+        );
         if (payload?.error?.details) {
           setFieldErrors(payload.error.details);
         }
@@ -47,7 +50,9 @@ export default function SignupPage() {
 
       window.location.assign("/onboarding");
     } catch {
-      setErrorMessage("Network error while creating your account. Please retry.");
+      setErrorMessage(
+        "We couldn't reach Avenor right now. Check your internet connection and try again.",
+      );
       setLoading(false);
     }
   }
@@ -55,24 +60,22 @@ export default function SignupPage() {
   return (
     <AuthShell
       variant="signup"
-      eyebrow="14-DAY PRO PREVIEW · NO CARD REQUIRED"
+      eyebrow="14-day Pro trial · No credit card needed"
       title="Create your Avenor workspace"
-      subtitle="Set up your organization and start mapping read-only analytics, search, cloud cost, and engineering signals to your products in minutes."
+      subtitle="Add your first website or app and connect your tools in read-only mode in a few minutes."
       footerSlot={
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span>Already have an Avenor account?</span>
+          <span>Already have an account?</span>
           <Link href="/login" className="font-medium text-[#5157D9] hover:text-[#4047BD]">
             Sign in
           </Link>
         </div>
       }
     >
-      {errorMessage ? (
-        <ErrorState title="Registration error" message={errorMessage} code="VALIDATION_ERROR" />
-      ) : null}
+      {errorMessage ? <ErrorState title="Could not create account" message={errorMessage} /> : null}
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <FormField id="signup-name" label="Full name" required error={fieldErrors.name?.[0]}>
+        <FormField id="signup-name" label="Your name" required error={fieldErrors.name?.[0]}>
           <TextInput
             id="signup-name"
             name="name"
@@ -86,7 +89,7 @@ export default function SignupPage() {
           />
         </FormField>
 
-        <FormField id="signup-email" label="Work email" required error={fieldErrors.email?.[0]}>
+        <FormField id="signup-email" label="Email address" required error={fieldErrors.email?.[0]}>
           <TextInput
             id="signup-email"
             name="email"
@@ -104,7 +107,7 @@ export default function SignupPage() {
           id="signup-password"
           label="Password"
           required
-          hint="Minimum 8 characters. All workspace credentials and tokens are encrypted at rest."
+          hint="Use at least 8 characters. Saved tokens and credentials are encrypted."
           error={fieldErrors.password?.[0]}
         >
           <TextInput
@@ -114,7 +117,7 @@ export default function SignupPage() {
             autoComplete="new-password"
             required
             hasError={Boolean(fieldErrors.password)}
-            placeholder="Create a strong password"
+            placeholder="At least 8 characters"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
@@ -123,14 +126,14 @@ export default function SignupPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <FormField
             id="signup-organization"
-            label="Organization name"
-            hint="Your top-level company or studio boundary."
+            label="Company or team name"
+            hint="Optional. You can change this later."
           >
             <TextInput
               id="signup-organization"
               name="organizationName"
               type="text"
-              placeholder="Corstack Labs"
+              placeholder="Acme Studio"
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
             />
@@ -138,14 +141,14 @@ export default function SignupPage() {
 
           <FormField
             id="signup-workspace"
-            label="Initial workspace name"
-            hint="Where you’ll organize your first logical products and environments."
+            label="Workspace name"
+            hint="Groups your websites and apps together."
           >
             <TextInput
               id="signup-workspace"
               name="workspaceName"
               type="text"
-              placeholder="Core Products"
+              placeholder="Main Products"
               value={workspaceName}
               onChange={(e) => setWorkspaceName(e.target.value)}
             />
@@ -161,11 +164,11 @@ export default function SignupPage() {
             rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
             className="w-full"
           >
-            Create workspace & start 14-day Pro preview
+            Create workspace &amp; start 14-day Pro preview
           </Button>
-          <p className="text-[12px] leading-[18px] text-[#64748B] text-center m-0">
-            No credit card required. Automatically transitions to the Free plan ($0/mo) after 14
-            days unless you upgrade.
+          <p className="text-[14px] leading-[1.5] text-[#475569] text-center m-0">
+            No credit card needed. Switches to the Free plan ($0/month) after 14 days unless you
+            upgrade.
           </p>
         </div>
       </form>

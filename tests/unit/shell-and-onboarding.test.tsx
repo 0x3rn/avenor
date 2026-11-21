@@ -84,7 +84,7 @@ describe("THE-116: Responsive Application Shell, Onboarding Flow, and Projects D
 
     expect(screen.getByTestId("child-view")).toHaveTextContent("Portfolio Content");
     expect(screen.getByTestId("workspace-switcher")).toHaveValue("wks_test_1");
-    expect(screen.getByText("Read-only external boundary")).toBeInTheDocument();
+    expect(screen.getByText("Read-only connections")).toBeInTheDocument();
 
     // Open mobile navigation drawer
     const mobileBtn = screen.getByTestId("mobile-menu-button");
@@ -166,13 +166,13 @@ describe("THE-116: Responsive Application Shell, Onboarding Flow, and Projects D
 
     expect(
       screen.getByRole("heading", {
-        name: /Every signal behind every product you run\. Organized by product, not provider\./i,
+        name: /See traffic, cloud costs, and uptime for every website and app you run\./i,
       }),
     ).toBeInTheDocument();
 
     // Interactive Hero Command Frame tabs switch active tab state
     expect(screen.getAllByText("48,920").length).toBeGreaterThanOrEqual(1);
-    const spendTab = screen.getByRole("tab", { name: /Cloud Spend/i });
+    const spendTab = screen.getByRole("tab", { name: /Cloud spend/i });
     fireEvent.click(spendTab);
     expect(spendTab).toHaveAttribute("aria-selected", "true");
 
@@ -194,9 +194,7 @@ describe("THE-116: Responsive Application Shell, Onboarding Flow, and Projects D
 
     const { unmount: unmountLogin } = render(<LoginPage />);
     expect(screen.getByRole("heading", { name: "Sign in to Avenor" })).toBeInTheDocument();
-    expect(
-      screen.getByText("Your entire product portfolio, synchronized and waiting."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("All your websites and apps, ready in one view.")).toBeInTheDocument();
     unmountLogin();
 
     const { unmount: unmountSignup } = render(<SignupPage />);
@@ -220,7 +218,7 @@ describe("THE-116: Responsive Application Shell, Onboarding Flow, and Projects D
 
     render(<NotFound />);
     expect(
-      screen.getByRole("heading", { name: "This route isn’t mapped in Avenor." }),
+      screen.getByRole("heading", { name: "We couldn't find that page." }),
     ).toBeInTheDocument();
   });
 });

@@ -84,7 +84,7 @@ export class AppError extends Error {
 
 export function toAppError(
   err: unknown,
-  fallbackMessage = "An unexpected error occurred.",
+  fallbackMessage = "Something went wrong. Please try again in a moment.",
 ): AppError {
   if (err instanceof AppError) {
     return err;

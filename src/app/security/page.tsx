@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   evaluateSecurityReleaseGate,
@@ -5,80 +6,99 @@ import {
   PROVIDER_PRIVILEGE_MATRIX,
 } from "@/lib/ops/security-audit";
 
-export const metadata = {
-  title: "Security Architecture — Avenor",
+export const metadata: Metadata = {
+  title: "Security",
   description:
-    "How Avenor enforces strictly read-only external integrations, AES-256-GCM credential encryption, tenant isolation, and OWASP ASVS 5.0 security controls.",
+    "How Avenor keeps connected accounts read-only, encrypts saved tokens, isolates workspaces, and handles security reports.",
 };
 
 export default function SecurityPage() {
   const gate = evaluateSecurityReleaseGate();
 
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-6 py-12 text-slate-900">
-      <header className="space-y-3 border-b border-slate-200 pb-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          Security &amp; Trust Architecture
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight">Avenor Security Overview</h1>
-        <p className="max-w-3xl text-sm text-slate-600">
-          Avenor is architected from the ground up as a <strong>strictly read-only</strong> digital
-          intelligence and observability plane. Avenor never deploys your code, modifies DNS, edits
-          databases, changes cloud budgets, or resolves issues on connected third-party platforms.
+    <main className="mx-auto max-w-5xl space-y-12 px-6 py-16 text-[#17243A]">
+      <header className="space-y-4 border-b border-[#DFE6F0] pb-8 max-w-3xl">
+        <p className="text-[14px] font-semibold text-[#147D63] m-0">Security</p>
+        <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-tight m-0">
+          How Avenor protects your accounts and data.
+        </h1>
+        <p className="text-[17px] leading-[1.65] text-[#30415D] m-0">
+          Avenor is built to be strictly read-only. It can read traffic, costs, usage, and uptime
+          from the tools you connect, but it can never deploy code, change DNS, edit databases,
+          change cloud budgets, or modify settings in your accounts.
         </p>
       </header>
 
-      <section className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-        <h2 className="font-semibold">Truthful Compliance &amp; Audit Status</h2>
-        <p className="mt-1">{gate.truthfulCertificationStatement}</p>
-        <p className="mt-2 text-xs text-amber-900">
-          Internal automated security gate:{" "}
-          <strong>{gate.internalAuditPassed ? "PASSING (0 open critical/high)" : "BLOCKED"}</strong>{" "}
-          | External independent penetration test:{" "}
-          <strong>Pending external reviewer sign-off before public GA</strong>.
+      <section className="rounded-xl border border-[#F5D9A6] bg-[#FFF5E5] p-6 text-[16px] leading-[1.65] text-[#5C3A08] space-y-2">
+        <h2 className="text-[18px] font-semibold text-[#17243A] m-0">Honest audit status</h2>
+        <p className="m-0">
+          We follow OWASP security engineering practices and test our read-only boundaries
+          automatically. Avenor does not currently hold SOC 2 or ISO 27001 certification, and an
+          independent third-party security review is planned before general release.
+        </p>
+        <p className="text-[14px] text-[#5C3A08] m-0">
+          Internal automated security checks:{" "}
+          <strong>
+            {gate.internalAuditPassed
+              ? "Passing (no open high or critical issues)"
+              : "Action required"}
+          </strong>{" "}
+          · External security review: <strong>Planned before general release</strong>.
         </p>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Core Security Controls (OWASP ASVS 5.0 Baseline)</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+      <section className="space-y-5">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="text-[24px] font-semibold m-0">Core protections</h2>
+          <p className="text-[16px] leading-[1.65] text-[#30415D] m-0">
+            These safeguards run across every workspace to keep accounts isolated and credentials
+            private.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
           {OWASP_ASVS_5_CONTROLS.map((ctrl) => (
-            <div key={ctrl.asvsRef} className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div key={ctrl.asvsRef} className="rounded-xl border border-[#DFE6F0] bg-white p-6">
+              <p className="text-[14px] font-medium text-[#5157D9] m-0">{ctrl.domain}</p>
+              <h3 className="mt-1.5 text-[17px] font-semibold text-[#17243A] m-0">
                 {ctrl.asvsRef}
+              </h3>
+              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#30415D] m-0">
+                {ctrl.controlSummary}
               </p>
-              <h3 className="mt-1 text-base font-semibold">{ctrl.domain}</h3>
-              <p className="mt-2 text-sm text-slate-600">{ctrl.controlSummary}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Provider Read-Only Privilege Matrix</h2>
-        <p className="text-sm text-slate-600">
-          Every external integration enforces an explicit read-only HTTP method/path allowlist and
-          minimum required scopes.
-        </p>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-            <thead className="bg-slate-50 font-semibold text-slate-700">
+        <div className="max-w-3xl space-y-2">
+          <h2 className="text-[24px] font-semibold m-0">
+            What Avenor can read—and cannot change—for each tool
+          </h2>
+          <p className="text-[16px] leading-[1.65] text-[#30415D] m-0">
+            Every integration requests only the minimum read-only permissions needed and blocks
+            write actions by design.
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-[#DFE6F0] bg-white">
+          <table className="min-w-full divide-y divide-[#DFE6F0] text-left text-[14px]">
+            <thead className="bg-[#F7F9FC] font-semibold text-[#17243A]">
               <tr>
-                <th className="px-4 py-3">Provider</th>
-                <th className="px-4 py-3">Requested Scopes</th>
-                <th className="px-4 py-3">Explicitly Blocked Mutations</th>
-                <th className="px-4 py-3">Residual Data Boundary</th>
+                <th className="px-4 py-3.5">Connected tool</th>
+                <th className="px-4 py-3.5">Read-only access requested</th>
+                <th className="px-4 py-3.5">Blocked actions</th>
+                <th className="px-4 py-3.5">Data boundary</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
+            <tbody className="divide-y divide-[#F0F4FA] text-[#30415D]">
               {PROVIDER_PRIVILEGE_MATRIX.map((row) => (
                 <tr key={row.providerKey}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{row.displayName}</td>
-                  <td className="px-4 py-3 font-mono text-[11px]">
+                  <td className="px-4 py-3.5 font-semibold text-[#17243A]">{row.displayName}</td>
+                  <td className="px-4 py-3.5 font-mono text-[13px]">
                     {row.requestedScopes.join(", ")}
                   </td>
-                  <td className="px-4 py-3">{row.blockedMutationSurface}</td>
-                  <td className="px-4 py-3">{row.residualRiskNote}</td>
+                  <td className="px-4 py-3.5 leading-[1.5]">{row.blockedMutationSurface}</td>
+                  <td className="px-4 py-3.5 leading-[1.5]">{row.residualRiskNote}</td>
                 </tr>
               ))}
             </tbody>
@@ -86,20 +106,30 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-700">
-        <h2 className="text-base font-semibold text-slate-900">
-          Responsible Vulnerability Disclosure
-        </h2>
-        <p className="mt-2">
-          If you discover a security vulnerability, please report it via our{" "}
-          <Link href="/contact" className="font-medium text-emerald-700 underline">
-            Security Support Intake
+      <section className="rounded-xl border border-[#DFE6F0] bg-white p-6 text-[16px] leading-[1.65] text-[#30415D] space-y-2 max-w-3xl">
+        <h2 className="text-[19px] font-semibold text-[#17243A] m-0">Report a security issue</h2>
+        <p className="m-0">
+          If you spot a security problem, let us know through the{" "}
+          <Link href="/contact" className="font-medium text-[#5157D9] underline">
+            support form
           </Link>{" "}
-          (selecting category <code>SECURITY</code>). Never paste live OAuth refresh tokens, API
-          keys, or database connection strings into support forms—our intake layer automatically
-          redacts detected secrets prior to storage.
+          and choose <strong>Security report</strong> as the topic. Please do not paste live API
+          keys, passwords, or database links—our form removes secret patterns automatically before
+          saving your message.
         </p>
       </section>
+
+      <nav aria-label="Security footer links" className="flex flex-wrap gap-6 text-[15px]">
+        <Link href="/" className="text-[#5157D9] hover:underline">
+          Back to homepage
+        </Link>
+        <Link href="/privacy" className="text-[#5157D9] hover:underline">
+          Privacy policy
+        </Link>
+        <Link href="/pricing" className="text-[#5157D9] hover:underline">
+          Pricing
+        </Link>
+      </nav>
     </main>
   );
 }

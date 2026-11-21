@@ -15,8 +15,13 @@ export default function ForgotPasswordPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
-    setLoading(true);
 
+    if (!email.trim().includes("@")) {
+      setErrorMessage("That email address is missing an @. Check it and try again.");
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/forgot-password", {
         method: "POST",
@@ -26,7 +31,10 @@ export default function ForgotPasswordPage() {
 
       const payload = await res.json();
       if (!res.ok) {
-        setErrorMessage(payload?.error?.message ?? "Unable to submit recovery request.");
+        setErrorMessage(
+          payload?.error?.message ??
+            "We couldn't send a reset link. Check your email and try again.",
+        );
         setLoading(false);
         return;
       }
@@ -34,7 +42,9 @@ export default function ForgotPasswordPage() {
       setSubmitted(true);
       setLoading(false);
     } catch {
-      setErrorMessage("Network error while submitting recovery request.");
+      setErrorMessage(
+        "We couldn't reach Avenor right now. Check your internet connection and try again.",
+      );
       setLoading(false);
     }
   }
@@ -42,39 +52,39 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell
       variant="forgot-password"
-      eyebrow="ACCOUNT RECOVERY"
+      eyebrow="Password reset"
       title="Reset your password"
-      subtitle="Enter the email address associated with your Avenor account and we’ll send you a secure password reset link."
+      subtitle="Enter the email address you use for Avenor and we’ll send you a reset link."
       footerSlot={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>Remembered your password?</span>
           <Link href="/login" className="font-medium text-[#5157D9] hover:text-[#4047BD]">
-            Return to sign in
+            Back to sign in
           </Link>
         </div>
       }
     >
       {errorMessage ? (
-        <ErrorState title="Recovery error" message={errorMessage} code="VALIDATION_ERROR" />
+        <ErrorState title="Could not send reset link" message={errorMessage} />
       ) : null}
 
       {submitted ? (
         <div className="space-y-4">
           <WarningBanner
             tone="signal"
-            title="Password reset link sent"
-            description={`If an Avenor account exists for ${email}, we’ve sent a single-use password reset link that expires in 60 minutes.`}
+            title="Check your email"
+            description={`If an account exists for ${email}, we sent a one-time reset link that expires in 60 minutes.`}
           />
           <Link
             href="/login"
             className="inline-flex items-center justify-center h-10 px-4 rounded-[10px] bg-[#5157D9] text-white text-[14px] font-medium no-underline hover:bg-[#4047BD]"
           >
-            Return to sign in
+            Back to sign in
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <FormField id="reset-email" label="Work email" required>
+          <FormField id="reset-email" label="Email address" required>
             <TextInput
               id="reset-email"
               name="email"

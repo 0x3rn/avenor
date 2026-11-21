@@ -28,8 +28,17 @@ export default function VerifyEmailPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
-    setLoading(true);
 
+    if (!email.trim().includes("@")) {
+      setErrorMessage("That email address is missing an @. Check it and try again.");
+      return;
+    }
+    if (!token.trim()) {
+      setErrorMessage("Paste the verification code from your email to continue.");
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/verify-email", {
         method: "POST",
@@ -39,7 +48,10 @@ export default function VerifyEmailPage() {
 
       const payload = await res.json();
       if (!res.ok) {
-        setErrorMessage(payload?.error?.message ?? "Verification code could not be confirmed.");
+        setErrorMessage(
+          payload?.error?.message ??
+            "We couldn't verify that code. Check that it wasn't expired or mistyped, then try again.",
+        );
         setLoading(false);
         return;
       }
@@ -47,7 +59,9 @@ export default function VerifyEmailPage() {
       setVerified(true);
       setLoading(false);
     } catch {
-      setErrorMessage("Network error while verifying email address.");
+      setErrorMessage(
+        "We couldn't reach Avenor right now. Check your internet connection and try again.",
+      );
       setLoading(false);
     }
   }
@@ -55,13 +69,13 @@ export default function VerifyEmailPage() {
   return (
     <AuthShell
       variant="verify-email"
-      eyebrow="IDENTITY VERIFICATION"
+      eyebrow="Email verification"
       title="Verify your email address"
-      subtitle="Click the verification link sent to your inbox, or paste your verification code below to confirm your email address."
+      subtitle="Open the link we emailed you, or paste your verification code below."
       footerSlot={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/dashboard" className="font-medium text-[#5157D9] hover:text-[#4047BD]">
-            Open workspace dashboard
+            Open workspace
           </Link>
           <span>·</span>
           <Link href="/login" className="font-medium text-[#5157D9] hover:text-[#4047BD]">
@@ -70,27 +84,25 @@ export default function VerifyEmailPage() {
         </div>
       }
     >
-      {errorMessage ? (
-        <ErrorState title="Verification failed" message={errorMessage} code="VALIDATION_ERROR" />
-      ) : null}
+      {errorMessage ? <ErrorState title="Could not verify email" message={errorMessage} /> : null}
 
       {verified ? (
         <div className="space-y-4">
           <WarningBanner
             tone="signal"
-            title="Email address verified"
-            description="Your email address has been confirmed in Avenor."
+            title="Email verified"
+            description="Your email address is confirmed. You can now receive alerts and weekly summaries."
           />
           <Link
             href="/dashboard"
             className="inline-flex items-center justify-center h-10 px-4 rounded-[10px] bg-[#5157D9] text-white text-[14px] font-medium no-underline hover:bg-[#4047BD]"
           >
-            Open workspace dashboard
+            Open workspace
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <FormField id="verify-email" label="Work email" required>
+          <FormField id="verify-email" label="Email address" required>
             <TextInput
               id="verify-email"
               name="email"
@@ -109,7 +121,7 @@ export default function VerifyEmailPage() {
               name="token"
               type="text"
               required
-              placeholder="Paste verification code"
+              placeholder="Paste the code from your email"
               value={token}
               onChange={(e) => setToken(e.target.value)}
             />

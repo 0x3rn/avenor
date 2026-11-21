@@ -1,65 +1,75 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Terms of Service — Avenor",
+export const metadata: Metadata = {
+  title: "Terms of service",
   description:
-    "Terms governing Avenor read-only product intelligence workspaces, subscriptions, and acceptable use.",
+    "Clear rules for using Avenor workspaces, connecting accounts you own, managing trials, and cancelling subscriptions.",
 };
 
 export default function TermsOfServicePage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16 text-[#17243A] space-y-8">
-      <div className="space-y-2">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#5157D9]">
-          Avenor Terms
+    <main className="mx-auto max-w-3xl px-6 py-16 text-[#17243A] space-y-10">
+      <div className="space-y-3">
+        <p className="text-[14px] font-semibold text-[#5157D9] m-0">Terms of service</p>
+        <h1 className="text-[36px] font-semibold leading-[1.15] tracking-tight m-0">
+          Rules for using Avenor
+        </h1>
+        <p className="text-[15px] text-[#475569] m-0">
+          Version 2026-11-v1 · [CONFIRM: Company legal name and governing jurisdiction]
         </p>
-        <h1 className="text-[32px] font-semibold tracking-tight">Terms of Service</h1>
-        <p className="text-[14px] text-[#64748B]">Policy Version: 2026-11-v1</p>
       </div>
 
-      <section className="space-y-3 text-[15px] leading-relaxed text-[#334155]">
-        <h2 className="text-[19px] font-semibold text-[#17243A]">1. Authorized Monitoring Only</h2>
-        <p>
-          You may only connect external analytics, cloud, database, hosting, and repository accounts
-          that you own or are explicitly authorized to observe. Uptime monitors may target only
-          publicly resolvable HTTPS endpoints you are authorized to monitor; private-network and
-          internal-metadata probing is blocked.
+      <section className="space-y-4 text-[16px] leading-[1.7] text-[#30415D] max-w-[68ch]">
+        <h2 className="text-[21px] font-semibold text-[#17243A] pt-2 m-0">
+          1. Only connect accounts you own or have permission to monitor
+        </h2>
+        <p className="m-0">
+          You may only connect analytics, cloud, database, hosting, and code accounts that belong to
+          you or that you have clear permission to view. Uptime checks may only point to public
+          HTTPS websites you are allowed to monitor; private or internal network addresses are
+          blocked.
         </p>
 
-        <h2 className="text-[19px] font-semibold text-[#17243A] pt-3">
-          2. Subscriptions, Trials & Cancellation
+        <h2 className="text-[21px] font-semibold text-[#17243A] pt-4 m-0">
+          2. Trials, subscriptions, and cancellation
         </h2>
-        <p>
-          Avenor subscriptions are billed per workspace via Lemon Squeezy as merchant of record and
-          are separate from charges billed by your connected cloud or hosting providers. New
-          eligible workspaces may activate one 14-day card-free Pro trial that reverts to the Free
-          plan without automatic billing if you do not subscribe. Cancelled paid subscriptions
-          retain access through the end of the confirmed paid period, and historical data is not
-          abruptly erased on downgrade.
+        <p className="m-0">
+          Paid plans are billed per workspace through Lemon Squeezy and are separate from bills
+          charged by your connected cloud or hosting providers. New eligible workspaces receive one
+          14-day Pro trial with no credit card needed, and switch to the Free plan automatically if
+          you do not upgrade.
+        </p>
+        <p className="m-0">
+          If you cancel a paid plan, you keep paid features until the end of your current paid
+          period, and we do not delete your historical data when your workspace moves back to Free.
         </p>
 
-        <h2 className="text-[19px] font-semibold text-[#17243A] pt-3">
-          3. Observational Intelligence Disclaimer
+        <h2 className="text-[21px] font-semibold text-[#17243A] pt-4 m-0">
+          3. Third-party data delays and summaries
         </h2>
-        <p>
-          Avenor presents metrics, freshness indicators, anomaly alerts, and optional AI summaries
-          derived from connected third-party providers. Upstream provider delays, sampling, and
-          outages remain outside Avenor&apos;s control, and timeline correlations do not constitute
-          proven root-cause determinations.
+        <p className="m-0">
+          Avenor displays metrics, alerts, and optional summaries based on data reported by the
+          external tools you connect. Delays, sampling, or outages at those providers are outside
+          our control, and events shown near each other on a timeline do not prove one caused the
+          other.
         </p>
       </section>
 
-      <div className="pt-4 border-t border-[#DFE6F0] flex gap-4 text-[14px]">
+      <nav
+        aria-label="Terms of service links"
+        className="pt-6 border-t border-[#DFE6F0] flex flex-wrap gap-6 text-[15px]"
+      >
         <Link href="/" className="text-[#5157D9] hover:underline">
-          Back to Homepage
+          Back to homepage
         </Link>
         <Link href="/privacy" className="text-[#5157D9] hover:underline">
-          Privacy Policy
+          Privacy policy
         </Link>
         <Link href="/pricing" className="text-[#5157D9] hover:underline">
           Pricing
         </Link>
-      </div>
+      </nav>
     </main>
   );
 }

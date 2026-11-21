@@ -92,8 +92,8 @@ body {
   background-color: var(--canvas);
   color: var(--ink-body);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   margin: 0;
   overflow-x: hidden;
 }
@@ -106,6 +106,7 @@ h5,
 h6 {
   color: var(--ink-primary);
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .tabular-nums {

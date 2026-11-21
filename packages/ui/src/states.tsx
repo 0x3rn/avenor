@@ -163,6 +163,22 @@ export interface ErrorStateProps {
   className?: string;
 }
 
+const HUMAN_ERROR_CODE_LABELS: Record<string, string> = {
+  UNAUTHENTICATED: "Sign-in required",
+  FORBIDDEN: "Access restricted",
+  NOT_FOUND: "Not found",
+  VALIDATION_ERROR: "Check your details",
+  CONFLICT: "Already exists",
+  RATE_LIMITED: "Too many requests",
+  EXTERNAL_PROVIDER_ERROR: "Connection issue",
+  PRODUCTION_SAFETY_VIOLATION: "Blocked for safety",
+  INTERNAL_ERROR: "Temporary problem",
+};
+
+function formatErrorBadgeLabel(code: string): string {
+  return HUMAN_ERROR_CODE_LABELS[code] ?? code;
+}
+
 export function ErrorState({
   title,
   message,
@@ -184,9 +200,9 @@ export function ErrorState({
           <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
           <h3 className="text-[16px] font-semibold text-[#17243A] m-0">{title}</h3>
         </div>
-        {code ? <Badge tone="critical">{code}</Badge> : null}
+        {code ? <Badge tone="critical">{formatErrorBadgeLabel(code)}</Badge> : null}
       </div>
-      <p className="text-[14px] leading-[21px] text-[#30415D] m-0">{message}</p>
+      <p className="text-[15px] leading-[1.6] text-[#30415D] m-0">{message}</p>
       {retryAction || secondaryAction ? (
         <div className="flex flex-wrap items-center gap-3 pt-1">
           {retryAction}

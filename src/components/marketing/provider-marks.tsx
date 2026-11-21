@@ -11,13 +11,13 @@ export function SectionEyebrow({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 text-[12px] font-mono font-semibold uppercase tracking-[0.08em] ${
+      className={`inline-flex items-center gap-2 text-[14px] font-semibold tracking-normal ${
         tone === "dark" ? "text-[#38BDF8]" : "text-[#5157D9]"
       } ${className}`}
     >
       <span
         aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-[1px] shrink-0 ${
+        className={`h-2 w-2 rounded-full shrink-0 ${
           tone === "dark" ? "bg-[#38BDF8]" : "bg-[#5157D9]"
         }`}
       />

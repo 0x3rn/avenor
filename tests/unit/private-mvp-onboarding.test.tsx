@@ -77,7 +77,7 @@ describe("THE-144: Private MVP access gating, homepage access request, and onboa
 
       // Valid submit calls POST /api/access-request and renders confirmation
       fireEvent.change(screen.getByLabelText(/Your name/i), { target: { value: "Ada Lovelace" } });
-      fireEvent.change(screen.getByLabelText(/Work or personal email/i), {
+      fireEvent.change(screen.getByLabelText(/Email address/i), {
         target: { value: "ada@analytical.dev" },
       });
       fireEvent.click(screen.getByRole("button", { name: /Request private access/i }));

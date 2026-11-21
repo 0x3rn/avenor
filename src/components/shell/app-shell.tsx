@@ -131,11 +131,6 @@ const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   },
 ];
 
-const PLANNED_SIGNAL_MODULES = [
-  { label: "Hosting & Reliability", milestone: "M08", icon: Server },
-  { label: "Reports & Alerts", milestone: "M09", icon: FileSpreadsheet },
-];
-
 export function AppShell({ user, activeWorkspace, workspaces, projects, children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -399,44 +394,16 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
             );
           })}
         </nav>
-
-        {/* Planned Signal Modules (Progressive Disclosure per Design Brief Section 08) */}
-        <div className="space-y-1 pt-2 border-t border-[#DFE6F0]">
-          <div className="flex items-center justify-between px-2.5 pb-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7B899F]">
-              Signal Modules
-            </p>
-            <span className="text-[11px] font-medium text-[#7B899F]">Roadmap</span>
-          </div>
-          {PLANNED_SIGNAL_MODULES.map((mod) => {
-            const Icon = mod.icon;
-            return (
-              <div
-                key={mod.label}
-                className="flex items-center justify-between rounded-[10px] px-3 py-1.5 text-[13px] text-[#7B899F]"
-                title={`${mod.label} unlocks in Milestone ${mod.milestone} once read-only provider adapters are connected.`}
-              >
-                <span className="flex items-center gap-2.5 truncate">
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-[#7B899F]" />
-                  <span className="truncate">{mod.label}</span>
-                </span>
-                <span className="rounded-[6px] bg-[#F0F4FA] px-1.5 py-0.5 text-[10px] font-medium text-[#64748B] tabular-nums">
-                  {mod.milestone}
-                </span>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* Footer Read-Only Guarantee & User Identity */}
       <div className="shrink-0 border-t border-[#DFE6F0] p-4 space-y-3 bg-[#FFFFFF]">
-        <div className="flex items-start gap-2 rounded-[10px] border border-[#DFE6F0] bg-[#E7F6F7]/60 px-3 py-2">
+        <div className="flex items-start gap-2 rounded-[10px] border border-[#DFE6F0] bg-[#E7F6F7]/60 px-3 py-2.5">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#168E99]" aria-hidden="true" />
-          <div className="text-[11px] leading-snug text-[#30415D]">
-            <p className="font-semibold text-[#17243A]">Read-only external boundary</p>
-            <p className="text-[#64748B]">
-              Zero remote mutation routes. Scoped viewer access only.
+          <div className="text-[12.5px] leading-snug text-[#30415D]">
+            <p className="font-semibold text-[#17243A] m-0">Read-only connections</p>
+            <p className="text-[#475569] m-0">
+              Avenor can only view your connected tools. It can never change them.
             </p>
           </div>
         </div>
