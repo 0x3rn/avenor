@@ -46,3 +46,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal design & copy planning briefs
+COPY_BRIEF.md
+COPY_MAP.md
+DESIGN_BRIEF.md
+DESIGN_DIRECTION.md
