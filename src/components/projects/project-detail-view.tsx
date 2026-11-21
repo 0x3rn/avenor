@@ -607,7 +607,7 @@ export function ProjectDetailView({
           definition="Database storage, compute health, and deployment outcomes."
           state="unconnected"
           sourceLabel="Infra & DBs"
-          freshnessLabel="Map adapters in M06–M08"
+          freshnessLabel="Connect in Connections"
         />
       </section>
 

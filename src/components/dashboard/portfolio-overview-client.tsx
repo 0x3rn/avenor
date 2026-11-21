@@ -373,7 +373,7 @@ export function PortfolioOverviewClient({
           definition="Normalized cloud billing spend, database storage, and deployment reliability."
           state="unconnected"
           sourceLabel="Billing & Infra"
-          freshnessLabel="Unlocks in M05–M08"
+          freshnessLabel="Connect in Connections"
         />
       </section>
 

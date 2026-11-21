@@ -364,13 +364,13 @@ export function OnboardingFlow({
                 </Select>
               </FormField>
 
-              <div className="sm:col-span-3 flex items-center justify-between gap-3 pt-1">
+              <div className="sm:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
                 {workspaceSavedMessage ? (
                   <span className="text-[13px] font-medium text-[#147D63]">
                     {workspaceSavedMessage}
                   </span>
                 ) : (
-                  <span className="text-[12px] text-[#64748B]">
+                  <span className="text-[12.5px] text-[#475569]">
                     Organization:{" "}
                     <strong className="font-medium text-[#17243A]">
                       {governance.organization.name}
@@ -650,9 +650,9 @@ export function OnboardingFlow({
                 </div>
               </form>
             ) : (
-              <div className="rounded-[12px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 text-[13px] text-[#64748B]">
-                Create your first logical product in Step 02 above to configure its `PRODUCTION`,
-                `STAGING`, and `DEVELOPMENT` environments.
+              <div className="rounded-[12px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 text-[13px] text-[#475569]">
+                Create your first logical product in Step 02 above to configure its Production,
+                Staging, and Development environments.
               </div>
             )}
           </Card>
@@ -748,8 +748,8 @@ export function OnboardingFlow({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#147D63]" />
                 <span>
                   <strong>Product-centered isolation:</strong> Every workspace, logical product, and
-                  environment enforces role-based access control (`OWNER`, `ADMIN`, `ANALYST`,
-                  `VIEWER`).
+                  environment enforces role-based access control (Owner, Admin, Analyst, and
+                  Viewer).
                 </span>
               </li>
               <li className="flex items-start gap-2">

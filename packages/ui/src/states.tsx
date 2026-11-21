@@ -43,16 +43,16 @@ export function MetricCard({
 
   return (
     <Card className={cn("p-5 sm:p-6 flex flex-col justify-between gap-4", className)}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <span className="text-[14px] font-semibold text-[#17243A] block">{title}</span>
-          <p className="text-[12.5px] leading-[18px] text-[#64748B] m-0">{definition}</p>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[14px] font-semibold text-[#17243A] leading-snug">{title}</span>
+          {sourceLabel ? (
+            <Badge tone="signal" icon={<Clock3 className="h-3 w-3" aria-hidden="true" />}>
+              {sourceLabel}
+            </Badge>
+          ) : null}
         </div>
-        {sourceLabel ? (
-          <Badge tone="signal" icon={<Clock3 className="h-3 w-3" aria-hidden="true" />}>
-            {sourceLabel}
-          </Badge>
-        ) : null}
+        <p className="text-[13px] leading-[1.5] text-[#475569] m-0">{definition}</p>
       </div>
 
       {state === "loading_initial" ? (

@@ -259,13 +259,13 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
 
   const renderNavigationContent = (isMobileDrawer: boolean) => (
     <div className="flex h-full flex-col justify-between overflow-hidden">
-      <div className="flex-1 min-h-0 overflow-y-auto space-y-5 p-4">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-4 p-3.5">
         {/* Brand + Mobile Close */}
         <div className="flex items-center justify-between px-2">
           <Link
             href="/dashboard"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 text-[#17243A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5157D9] rounded-[8px]"
+            className="flex items-center gap-2 text-[#17243A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5157D9] rounded-[10px]"
           >
             <SignalAtlasLogo />
           </Link>
@@ -274,9 +274,9 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#64748B] hover:bg-[#F0F4FA] hover:text-[#17243A]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] text-[#475569] hover:bg-[#F0F4FA] hover:text-[#17243A] cursor-pointer"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           ) : null}
         </div>
@@ -369,7 +369,9 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center justify-between rounded-[10px] px-3 py-2 text-[14px] font-medium transition-colors ${
+                className={`flex items-center justify-between rounded-[10px] px-3 ${
+                  isMobileDrawer ? "min-h-[44px] py-2" : "py-1.5"
+                } text-[14px] font-medium transition-colors ${
                   isActive
                     ? "bg-[#ECEEFF] text-[#5157D9] border border-[#CED3FF]"
                     : "text-[#30415D] hover:bg-[#F0F4FA] hover:text-[#17243A] border border-transparent"
@@ -471,9 +473,9 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
               data-testid="mobile-menu-button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#DFE6F0] bg-[#FFFFFF] text-[#17243A] hover:bg-[#F0F4FA] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[#DFE6F0] bg-[#FFFFFF] text-[#17243A] hover:bg-[#F0F4FA] lg:hidden cursor-pointer"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <div className="flex items-center gap-2 min-w-0">

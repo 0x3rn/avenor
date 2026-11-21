@@ -16,60 +16,65 @@ export default async function DeveloperSettingsPage() {
   const tokens = await listWorkspaceApiTokens(session);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            Read-Only Developer API
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">
+    <div className="mx-auto max-w-5xl min-w-0 space-y-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFE6F0] pb-5">
+        <div className="min-w-0 space-y-1">
+          <p className="text-[13px] font-semibold text-[#147D63] m-0">Read-Only Developer API</p>
+          <h1 className="text-[26px] font-semibold text-[#17243A] m-0">
             API Tokens &amp; Outgoing Webhooks
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-[14px] leading-[1.6] text-[#475569] max-w-2xl m-0">
             Scoped workspace tokens grant read-only access to projects, metrics, and incidents via{" "}
-            <code>/api/v1/*</code>. No connected provider mutation endpoints exist.
+            <code className="font-mono text-[13px] break-all">/api/v1/*</code>. No connected
+            provider write endpoints exist.
           </p>
         </div>
         <Link
           href="/api/v1/openapi.json"
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+          className="inline-flex h-10 shrink-0 items-center rounded-[10px] border border-[#C7D2E3] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#17243A] no-underline hover:bg-[#F0F4FA] transition-colors"
         >
           View OpenAPI 3.1 Spec
         </Link>
       </header>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-semibold text-slate-900">Active &amp; Revoked Tokens</h2>
-        <p className="mt-1 text-xs text-slate-600">
-          Plaintext tokens (<code>avpat_*</code>) are shown once at creation and stored strictly as
-          SHA-256 digests. Available scopes: <code>{PUBLIC_API_SCOPES.join(", ")}</code>.
+      <section className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
+        <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
+          Active &amp; Revoked Tokens
+        </h2>
+        <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#475569] m-0">
+          Plaintext tokens (<code className="font-mono text-[12.5px]">avpat_*</code>) are shown once
+          at creation and stored strictly as SHA-256 hashes. Available scopes:{" "}
+          <code className="font-mono text-[12.5px] break-words">
+            {PUBLIC_API_SCOPES.join(", ")}
+          </code>
+          .
         </p>
 
         {tokens.length === 0 ? (
-          <p className="mt-4 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
+          <p className="mt-4 rounded-[10px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 text-[14px] text-[#475569] m-0">
             No workspace API tokens issued yet. Create a scoped read-only token via{" "}
-            <code>POST /api/developer/tokens</code>.
+            <code className="font-mono text-[13px] break-all">POST /api/developer/tokens</code>.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-              <thead className="bg-slate-50 font-semibold text-slate-700">
+            <table className="w-full min-w-[540px] divide-y divide-[#DFE6F0] text-left text-[13px]">
+              <thead className="bg-[#F0F4FA] font-semibold text-[#17243A]">
                 <tr>
-                  <th className="px-3 py-2">Name</th>
-                  <th className="px-3 py-2">Prefix</th>
-                  <th className="px-3 py-2">Scopes</th>
-                  <th className="px-3 py-2">Status</th>
-                  <th className="px-3 py-2">Expires</th>
+                  <th className="px-3 py-2.5">Name</th>
+                  <th className="px-3 py-2.5">Prefix</th>
+                  <th className="px-3 py-2.5">Scopes</th>
+                  <th className="px-3 py-2.5">Status</th>
+                  <th className="px-3 py-2.5">Expires</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#F0F4FA]">
                 {tokens.map((tok) => (
                   <tr key={tok.id}>
-                    <td className="px-3 py-2 font-medium text-slate-900">{tok.name}</td>
-                    <td className="px-3 py-2 font-mono">{tok.tokenPrefix}...</td>
-                    <td className="px-3 py-2 font-mono">{tok.scopes.join(", ")}</td>
-                    <td className="px-3 py-2">{tok.revokedAtIso ? "Revoked" : "Active"}</td>
-                    <td className="px-3 py-2">{tok.expiresAtIso ?? "Never"}</td>
+                    <td className="px-3 py-2.5 font-medium text-[#17243A]">{tok.name}</td>
+                    <td className="px-3 py-2.5 font-mono">{tok.tokenPrefix}...</td>
+                    <td className="px-3 py-2.5 font-mono">{tok.scopes.join(", ")}</td>
+                    <td className="px-3 py-2.5">{tok.revokedAtIso ? "Revoked" : "Active"}</td>
+                    <td className="px-3 py-2.5">{tok.expiresAtIso ?? "Never"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -78,23 +83,35 @@ export default async function DeveloperSettingsPage() {
         )}
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs">
-          <h3 className="text-sm font-semibold text-slate-900">Quickstart Read Request</h3>
-          <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-3 text-emerald-300">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
+          <h3 className="text-[15px] font-semibold text-[#17243A] m-0">Quickstart Read Request</h3>
+          <pre className="mt-3 max-w-full overflow-x-auto rounded-[10px] bg-[#10192B] p-3.5 text-[12px] leading-relaxed text-[#6EE7B7]">
             {`curl -H "Authorization: Bearer avpat_..." \\
   "${process.env.NEXT_PUBLIC_APP_URL || "https://app.avenor.dev"}/api/v1/projects?limit=20"`}
           </pre>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs">
-          <h3 className="text-sm font-semibold text-slate-900">Signed Outgoing Webhook Events</h3>
-          <p className="mt-2 text-slate-600">
-            Supported events: <code>{OUTGOING_WEBHOOK_EVENTS.join(", ")}</code>.
+        <div className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 text-[13.5px] leading-[1.6] text-[#30415D] shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
+          <h3 className="text-[15px] font-semibold text-[#17243A] m-0">
+            Signed Outgoing Webhook Events
+          </h3>
+          <p className="mt-2 m-0 break-words">
+            Supported events:{" "}
+            <code className="font-mono text-[12.5px] break-all">
+              {OUTGOING_WEBHOOK_EVENTS.join(", ")}
+            </code>
+            .
           </p>
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2.5 m-0 break-words">
             Every delivery is HTTPS-only (SSRF-guarded) and signed with{" "}
-            <code>X-Avenor-Signature: t=&lt;unix&gt;,v1=&lt;hmac-sha256&gt;</code> over{" "}
-            <code>{`\${timestamp}.\${deliveryId}.\${rawBody}`}</code>.
+            <code className="font-mono text-[12.5px] break-all">
+              X-Avenor-Signature: t=&lt;unix&gt;,v1=&lt;hmac-sha256&gt;
+            </code>{" "}
+            over{" "}
+            <code className="font-mono text-[12.5px] break-all">
+              {`\${timestamp}.\${deliveryId}.\${rawBody}`}
+            </code>
+            .
           </p>
         </div>
       </section>

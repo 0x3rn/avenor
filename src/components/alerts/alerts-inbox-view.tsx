@@ -13,6 +13,13 @@ import type {
   QuietHoursPolicy,
 } from "@/lib/alerts/service";
 
+const ALERT_CATEGORY_LABELS: Record<AlertCategory, string> = {
+  PROVIDER_CONNECTION_FAILURE: "Connection failures",
+  STALE_DATA: "Delayed or stale syncs",
+  KPI_THRESHOLD: "Traffic & metric thresholds",
+  CLOUD_SPENDING_THRESHOLD: "Cloud spending thresholds",
+};
+
 export interface AlertsInboxViewProps {
   workspaceName: string;
   organizationName: string;
@@ -216,7 +223,8 @@ export function AlertsInboxView({
                     </div>
                     <p className="text-[13px] text-[#30415D] m-0">{notif.body}</p>
                     <p className="font-mono text-[11.5px] text-[#64748B] m-0">
-                      {notif.category} • {notif.createdAtIso.slice(0, 19).replace("T", " ")} UTC
+                      {ALERT_CATEGORY_LABELS[notif.category as AlertCategory] ?? notif.category} •{" "}
+                      {notif.createdAtIso.slice(0, 19).replace("T", " ")} UTC
                     </p>
                   </div>
                   {!notif.isRead ? (
@@ -268,14 +276,14 @@ export function AlertsInboxView({
               {ALERT_CATEGORIES.map((category) => (
                 <label
                   key={category}
-                  className="flex items-center gap-2 text-[12.5px] text-[#30415D]"
+                  className="flex items-center gap-2 text-[13px] text-[#30415D] cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     checked={prefs.enabledCategories.includes(category)}
                     onChange={() => toggleCategory(category)}
                   />
-                  <span>{category}</span>
+                  <span>{ALERT_CATEGORY_LABELS[category]}</span>
                 </label>
               ))}
             </div>

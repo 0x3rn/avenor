@@ -229,8 +229,8 @@ export function WorkspaceSettingsView({
       {/* Workspace Member Roster */}
       <div className="space-y-3">
         <SectionHeader
-          title="Workspace Members & RBAC Roles"
-          description="Every server entry point verifies membership and role permissions (`OWNER`, `ADMIN`, `ANALYST`, `VIEWER`) against PostgreSQL."
+          title="Workspace Members & Team Roles"
+          description="Every request verifies workspace membership and role permissions (Owner, Admin, Analyst, and Viewer) on the server."
         />
 
         <DataTable<WorkspaceMemberRecord>
