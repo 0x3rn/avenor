@@ -32,12 +32,12 @@ test.describe("Milestone 01 — Signal Atlas E2E Journey & Multi-Viewport Verifi
     ).toBeVisible();
     await expect(
       page.getByRole("heading", {
-        name: /Model your workspace around the products you ship—not the vendors you rent\./i,
+        name: /Group everything around the products you ship, not the tools you rent\./i,
       }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", {
-        name: /Architecturally read-only\. Zero write paths to your infrastructure\./i,
+        name: /Built to read only\. Never touches your live apps or customer rows\./i,
       }),
     ).toBeVisible();
 

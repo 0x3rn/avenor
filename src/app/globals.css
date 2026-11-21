@@ -7,15 +7,15 @@
   --surface-secondary: #f0f4fa;
   --ink-primary: #17243a;
   --ink-body: #30415d;
-  --ink-muted: #64748b;
-  --ink-subtle: #7b899f;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
   --border-default: #dfe6f0;
   --border-strong: #c7d2e3;
 
   /* Primary Indigo Accent */
   --accent-primary: #5157d9;
   --accent-primary-hover: #4047bd;
-  --accent-primary-soft: #eceeff;
+  --accent-primary-soft: #eef0ff;
   --accent-primary-border: #ced3ff;
 
   /* Secondary Signal Teal Accent */
@@ -33,15 +33,17 @@
   /* Dark Showcase Surface Tokens */
   --showcase-bg: #10192b;
   --showcase-surface: #19243b;
-  --showcase-ink-primary: #f7f9fe;
-  --showcase-ink-secondary: #b8c5dc;
+  --showcase-ink-primary: #f8fafc;
+  --showcase-ink-secondary: #cbd5e1;
 
-  /* Geometry & Radius Tokens (Section 05) */
+  /* Geometry, Radius & Elevation Tokens */
   --radius-control: 10px;
   --radius-card: 16px;
-  --radius-dialog: 20px;
-  --radius-showcase: 24px;
-  --radius-badge: 7px;
+  --radius-dialog: 16px;
+  --radius-showcase: 16px;
+  --radius-badge: 10px;
+  --shadow-card: 0 1px 2px rgba(23, 36, 58, 0.04);
+  --shadow-frame: 0 16px 40px rgba(23, 36, 58, 0.07);
 }
 
 @theme inline {
@@ -84,6 +86,7 @@ html {
   background-color: var(--canvas);
   color: var(--ink-body);
   font-family: var(--font-sans);
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -116,4 +119,18 @@ h6 {
 :focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
 }

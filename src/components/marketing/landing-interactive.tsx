@@ -26,7 +26,7 @@ export function HeroProductCommandFrame() {
   ];
 
   return (
-    <div className="rounded-xl bg-[#FFFFFF] border border-[#C7D2E3] shadow-[0_20px_50px_rgba(23,36,58,0.08)] overflow-hidden">
+    <div className="rounded-[16px] bg-[#FFFFFF] border border-[#C7D2E3] shadow-[0_16px_40px_rgba(23,36,58,0.07)] overflow-hidden">
       {/* Top Workspace Context Bar */}
       <div className="bg-[#F0F4FA] border-b border-[#DFE6F0] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[14px] text-[#30415D]">
@@ -34,16 +34,16 @@ export function HeroProductCommandFrame() {
             <span className="h-2 w-2 rounded-full bg-[#5157D9]" aria-hidden="true" />
             Example workspace
           </span>
-          <span className="text-[#94A3B8]">/</span>
+          <span className="text-[#64748B]">/</span>
           <span className="font-semibold text-[#17243A]">Checkout Web App</span>
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#E7F6EF] border border-[#B9E6D2] px-2.5 py-0.5 text-[13px] font-medium text-[#147D63]">
+          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#E7F6EF] border border-[#B9E6D2] px-2.5 py-0.5 text-[13px] font-medium text-[#147D63]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#147D63]" aria-hidden="true" />
             Live version
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#475569] tabular-nums">
-          <span className="inline-flex items-center gap-1.5 rounded bg-white border border-[#DFE6F0] px-2.5 py-1 text-[#30415D]">
+          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#FFFFFF] border border-[#DFE6F0] px-2.5 py-1 text-[#30415D]">
             6 read-only tools connected
           </span>
           <span className="inline-flex items-center gap-1 text-[#147D63] font-medium">
@@ -69,14 +69,14 @@ export function HeroProductCommandFrame() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-[14px] font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[10px] text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
                   isSelected
-                    ? "bg-[#FFFFFF] text-[#17243A] border border-[#C7D2E3] shadow-2xs"
-                    : "text-[#475569] hover:text-[#17243A] border border-transparent"
+                    ? "bg-[#FFFFFF] text-[#17243A] border border-[#C7D2E3] shadow-[0_1px_2px_rgba(23,36,58,0.04)]"
+                    : "text-[#475569] hover:text-[#17243A] hover:bg-[#FFFFFF]/70 border border-transparent"
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className="text-[12px] text-[#475569] bg-[#F0F4FA] px-2 py-0.5 rounded">
+                <span className="text-[12px] text-[#475569] bg-[#F0F4FA] px-2 py-0.5 rounded-[10px]">
                   {tab.badge}
                 </span>
               </button>
@@ -93,7 +93,7 @@ export function HeroProductCommandFrame() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Visitors */}
           <div
-            className={`rounded-lg border p-4 flex flex-col justify-between gap-3 transition-colors ${
+            className={`rounded-[16px] border p-4 flex flex-col justify-between gap-3 transition-colors duration-150 overflow-hidden ${
               activeTab === "audience"
                 ? "border-[#5157D9] bg-[#F7F9FC]"
                 : "border-[#DFE6F0] bg-[#FFFFFF]"
@@ -115,7 +115,7 @@ export function HeroProductCommandFrame() {
                 +14.2% vs previous 30 days
               </p>
             </div>
-            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 rounded-b-lg flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
+            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
               <GA4Icon className="h-3.5 w-3.5 text-[#5157D9] shrink-0" />
               <span className="truncate">Google Analytics 4 · Synced 12m ago</span>
             </div>
@@ -123,7 +123,7 @@ export function HeroProductCommandFrame() {
 
           {/* Card 2: Search Clicks */}
           <div
-            className={`rounded-lg border p-4 flex flex-col justify-between gap-3 transition-colors ${
+            className={`rounded-[16px] border p-4 flex flex-col justify-between gap-3 transition-colors duration-150 overflow-hidden ${
               activeTab === "audience"
                 ? "border-[#5157D9] bg-[#F7F9FC]"
                 : "border-[#DFE6F0] bg-[#FFFFFF]"
@@ -145,7 +145,7 @@ export function HeroProductCommandFrame() {
                 4.8% click rate · Avg position 6.4
               </p>
             </div>
-            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 rounded-b-lg flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
+            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
               <GSCIcon className="h-3.5 w-3.5 text-[#168E99] shrink-0" />
               <span className="truncate">Search Console · 48h Google lag noted</span>
             </div>
@@ -153,7 +153,7 @@ export function HeroProductCommandFrame() {
 
           {/* Card 3: Cloud Spend */}
           <div
-            className={`rounded-lg border p-4 flex flex-col justify-between gap-3 transition-colors ${
+            className={`rounded-[16px] border p-4 flex flex-col justify-between gap-3 transition-colors duration-150 overflow-hidden ${
               activeTab === "spend"
                 ? "border-[#5157D9] bg-[#F7F9FC]"
                 : "border-[#DFE6F0] bg-[#FFFFFF]"
@@ -175,7 +175,7 @@ export function HeroProductCommandFrame() {
                 After $140.00 in Google Cloud credits
               </p>
             </div>
-            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 rounded-b-lg flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
+            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
               <GCPIcon className="h-3.5 w-3.5 text-[#5157D9] shrink-0" />
               <span className="truncate">Google Cloud Billing · Updated 4h ago</span>
             </div>
@@ -183,7 +183,7 @@ export function HeroProductCommandFrame() {
 
           {/* Card 4: Database & Uptime */}
           <div
-            className={`rounded-lg border p-4 flex flex-col justify-between gap-3 transition-colors ${
+            className={`rounded-[16px] border p-4 flex flex-col justify-between gap-3 transition-colors duration-150 overflow-hidden ${
               activeTab === "reliability"
                 ? "border-[#5157D9] bg-[#F7F9FC]"
                 : "border-[#DFE6F0] bg-[#FFFFFF]"
@@ -207,7 +207,7 @@ export function HeroProductCommandFrame() {
                 18.4 GB Neon storage · 0 critical errors
               </p>
             </div>
-            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 rounded-b-lg flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
+            <div className="pt-2.5 border-t border-[#DFE6F0] bg-[#F0F4FA] -mx-4 -mb-4 px-4 py-2.5 flex items-center gap-2 text-[13px] text-[#30415D] tabular-nums">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#147D63] shrink-0" />
               <span className="truncate">Checked every 15 minutes</span>
             </div>
@@ -215,7 +215,7 @@ export function HeroProductCommandFrame() {
         </div>
 
         {/* Recent Deploys & Activity Strip */}
-        <div className="rounded-lg border border-[#DFE6F0] bg-[#F7F9FC] p-4 space-y-3">
+        <div className="rounded-[10px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#168E99]" aria-hidden="true" />
@@ -224,20 +224,20 @@ export function HeroProductCommandFrame() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[#30415D] tabular-nums">
-              <span className="inline-flex items-center gap-1.5 rounded bg-white border border-[#DFE6F0] px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-white border border-[#DFE6F0] px-2.5 py-1">
                 <GitCommitHorizontal className="h-3.5 w-3.5 text-[#5157D9]" aria-hidden="true" />
                 Vercel live deploy at 14:10 UTC
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded bg-white border border-[#DFE6F0] px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-white border border-[#DFE6F0] px-2.5 py-1">
                 Sentry errors: <strong className="text-[#147D63]">0.02%</strong>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded bg-white border border-[#DFE6F0] px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-white border border-[#DFE6F0] px-2.5 py-1">
                 Response time: <strong className="text-[#17243A]">142ms</strong>
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-12 gap-1.5 items-end h-16 pt-2 px-2 bg-white rounded border border-[#DFE6F0]">
+          <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 items-end min-h-[76px] pt-3 pb-1 px-2 bg-white rounded-[10px] border border-[#DFE6F0]">
             {[
               { time: "02:00", h: "h-7", deploy: false },
               { time: "04:00", h: "h-6", deploy: false },
@@ -254,7 +254,7 @@ export function HeroProductCommandFrame() {
             ].map((bar) => (
               <div key={bar.time} className="flex flex-col items-center gap-1">
                 <div
-                  className={`w-full rounded-t ${bar.h} ${
+                  className={`w-full rounded-t-[6px] ${bar.h} ${
                     bar.deploy
                       ? "bg-[#168E99] ring-2 ring-[#5157D9]/30"
                       : "bg-[#5157D9]/75 hover:bg-[#5157D9]"
@@ -305,17 +305,17 @@ export function PricingSectionInteractive() {
             <div
               role="tablist"
               aria-label="Billing interval toggle"
-              className="inline-flex items-center p-1 rounded-lg bg-[#F0F4FA] border border-[#C7D2E3]"
+              className="inline-flex items-center p-1 rounded-[10px] bg-[#F0F4FA] border border-[#C7D2E3]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={billingCycle === "monthly"}
                 onClick={() => setBillingCycle("monthly")}
-                className={`px-4 py-2 rounded-md text-[14px] font-medium transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-[10px] text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
                   billingCycle === "monthly"
-                    ? "bg-[#FFFFFF] text-[#17243A] shadow-2xs border border-[#DFE6F0]"
-                    : "text-[#475569] hover:text-[#17243A]"
+                    ? "bg-[#FFFFFF] text-[#17243A] shadow-[0_1px_2px_rgba(23,36,58,0.04)] border border-[#DFE6F0]"
+                    : "text-[#475569] hover:text-[#17243A] border border-transparent"
                 }`}
               >
                 Monthly billing
@@ -325,14 +325,14 @@ export function PricingSectionInteractive() {
                 role="tab"
                 aria-selected={billingCycle === "annual"}
                 onClick={() => setBillingCycle("annual")}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-[14px] font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[10px] text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
                   billingCycle === "annual"
-                    ? "bg-[#FFFFFF] text-[#17243A] shadow-2xs border border-[#DFE6F0]"
-                    : "text-[#475569] hover:text-[#17243A]"
+                    ? "bg-[#FFFFFF] text-[#17243A] shadow-[0_1px_2px_rgba(23,36,58,0.04)] border border-[#DFE6F0]"
+                    : "text-[#475569] hover:text-[#17243A] border border-transparent"
                 }`}
               >
                 <span>Annual billing</span>
-                <span className="text-[12px] font-semibold text-[#147D63] bg-[#E7F6EF] border border-[#B9E6D2] px-2 py-0.5 rounded tabular-nums">
+                <span className="text-[12px] font-semibold text-[#147D63] bg-[#E7F6EF] border border-[#B9E6D2] px-2 py-0.5 rounded-[10px] tabular-nums">
                   Save up to 21%
                 </span>
               </button>
@@ -343,12 +343,12 @@ export function PricingSectionInteractive() {
         {/* 3-Column Pricing Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {/* Tier 1: Free */}
-          <div className="rounded-xl bg-[#FFFFFF] border border-[#DFE6F0] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE6F0] shadow-[0_1px_2px_rgba(23,36,58,0.04)] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[22px] font-semibold text-[#17243A] m-0">Free</h3>
-                  <span className="text-[13px] text-[#475569] bg-[#F0F4FA] border border-[#DFE6F0] px-2.5 py-0.5 rounded">
+                  <span className="text-[13px] text-[#475569] bg-[#F0F4FA] border border-[#DFE6F0] px-2.5 py-0.5 rounded-[10px]">
                     Solo starter
                   </span>
                 </div>
@@ -373,7 +373,7 @@ export function PricingSectionInteractive() {
 
               <Link
                 href="/signup"
-                className="w-full inline-flex items-center justify-center h-11 px-4 rounded-lg bg-[#F0F4FA] hover:bg-[#E5ECF6] border border-[#C7D2E3] text-[#17243A] text-[15px] font-medium no-underline transition-colors"
+                className="w-full inline-flex items-center justify-center h-11 px-4 rounded-[10px] bg-[#F0F4FA] hover:bg-[#E5ECF6] border border-[#C7D2E3] text-[#17243A] text-[15px] font-medium no-underline transition-colors duration-150"
               >
                 Create free workspace
               </Link>
@@ -438,12 +438,12 @@ export function PricingSectionInteractive() {
           </div>
 
           {/* Tier 2: Pro */}
-          <div className="rounded-xl bg-[#FFFFFF] border-2 border-[#5157D9] shadow-lg p-6 sm:p-8 flex flex-col justify-between gap-6 relative">
+          <div className="rounded-[16px] bg-[#FFFFFF] border-2 border-[#5157D9] shadow-[0_16px_40px_rgba(23,36,58,0.07)] p-6 sm:p-8 flex flex-col justify-between gap-6 relative">
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-[22px] font-semibold text-[#17243A] m-0">Pro</h3>
-                  <span className="text-[13px] font-semibold text-white bg-[#5157D9] px-2.5 py-0.5 rounded">
+                  <span className="text-[13px] font-semibold text-white bg-[#5157D9] px-2.5 py-0.5 rounded-[10px]">
                     Most popular
                   </span>
                 </div>
@@ -468,7 +468,7 @@ export function PricingSectionInteractive() {
 
               <Link
                 href="/signup?plan=pro"
-                className="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-lg bg-[#5157D9] hover:bg-[#4348C2] text-white text-[15px] font-medium no-underline transition-colors shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[10px] bg-[#5157D9] hover:bg-[#4047BD] text-white text-[15px] font-medium no-underline transition-colors duration-150"
               >
                 <span>Start 14-day Pro trial</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -539,12 +539,12 @@ export function PricingSectionInteractive() {
           </div>
 
           {/* Tier 3: Team */}
-          <div className="rounded-xl bg-[#FFFFFF] border border-[#DFE6F0] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE6F0] shadow-[0_1px_2px_rgba(23,36,58,0.04)] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[22px] font-semibold text-[#17243A] m-0">Team</h3>
-                  <span className="text-[13px] text-[#168E99] bg-[#E7F6F7] border border-[#B8E5E8] px-2.5 py-0.5 rounded">
+                  <span className="text-[13px] text-[#168E99] bg-[#E7F6F7] border border-[#B8E5E8] px-2.5 py-0.5 rounded-[10px]">
                     Teams &amp; studios
                   </span>
                 </div>
@@ -569,7 +569,7 @@ export function PricingSectionInteractive() {
 
               <Link
                 href="/signup?plan=team"
-                className="w-full inline-flex items-center justify-center h-11 px-4 rounded-lg bg-[#17243A] hover:bg-[#10192B] text-white text-[15px] font-medium no-underline transition-colors"
+                className="w-full inline-flex items-center justify-center h-11 px-4 rounded-[10px] bg-[#17243A] hover:bg-[#10192B] text-white text-[15px] font-medium no-underline transition-colors duration-150"
               >
                 Start Team workspace
               </Link>
@@ -641,7 +641,7 @@ export function PricingSectionInteractive() {
         </div>
 
         {/* Downgrade Guarantee Footnote */}
-        <div className="rounded-xl bg-[#FFFFFF] border border-[#DFE6F0] p-6 flex items-start gap-3.5 text-[15px] leading-[1.65] text-[#30415D]">
+        <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE6F0] p-6 flex items-start gap-3.5 text-[15px] leading-[1.65] text-[#30415D]">
           <Info className="h-5 w-5 text-[#5157D9] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="m-0">
             <strong className="font-semibold text-[#17243A]">

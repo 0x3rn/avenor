@@ -66,7 +66,7 @@ export function PrivateAccessRequestForm() {
     <div
       id="request-access"
       data-testid="private-access-request-card"
-      className="mx-auto mt-8 max-w-xl rounded-xl border border-[#2E4066] bg-[#162138] p-6 text-left space-y-4"
+      className="mx-auto mt-8 max-w-xl rounded-[16px] border border-[#2E4066] bg-[#162138] p-6 text-left space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[16px] font-semibold text-[#F8FAFC]">
@@ -80,7 +80,7 @@ export function PrivateAccessRequestForm() {
         <div
           role="status"
           data-testid="private-access-confirmation"
-          className="flex items-start gap-2.5 rounded-lg border border-[#147D63] bg-[#0F2A24] p-4 text-[14px] leading-[1.55] text-[#B9E6D2]"
+          className="flex items-start gap-2.5 rounded-[10px] border border-[#147D63] bg-[#0F2A24] p-4 text-[14px] leading-[1.55] text-[#B9E6D2]"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#34D399]" aria-hidden="true" />
           <span>{confirmationMessage}</span>
@@ -130,7 +130,7 @@ export function PrivateAccessRequestForm() {
               aria-label="How many websites or apps you run"
               value={productCountHint}
               onChange={(e) => setProductCountHint(e.target.value)}
-              className="h-10 rounded-[10px] border border-[#334155] bg-[#0F172A] px-3 text-[14px] text-[#E2E8F0]"
+              className="h-11 rounded-[10px] border border-[#334155] bg-[#0F172A] px-3 text-[14px] text-[#E2E8F0]"
             >
               <option value="1 product">Running 1 website or app</option>
               <option value="2-5 products">Running 2 to 5 websites or apps</option>
