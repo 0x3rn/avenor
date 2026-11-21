@@ -670,7 +670,15 @@ export class TenantScopedReportCache {
   }
 }
 
-export const sharedReportCache = new TenantScopedReportCache(600);
+const globalForReportCache = globalThis as typeof globalThis & {
+  __avenorSharedReportCache?: TenantScopedReportCache;
+};
+
+if (!globalForReportCache.__avenorSharedReportCache) {
+  globalForReportCache.__avenorSharedReportCache = new TenantScopedReportCache(600);
+}
+
+export const sharedReportCache = globalForReportCache.__avenorSharedReportCache;
 
 export interface ResilientSourceTask<T> {
   sourceKey: string;

@@ -26,6 +26,14 @@ function resolveLocalChromiumExecutable(): string | undefined {
   if (fs.existsSync(systemChrome)) {
     return systemChrome;
   }
+  const systemEdgeX86 = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+  if (fs.existsSync(systemEdgeX86)) {
+    return systemEdgeX86;
+  }
+  const systemEdge = "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe";
+  if (fs.existsSync(systemEdge)) {
+    return systemEdge;
+  }
   return undefined;
 }
 

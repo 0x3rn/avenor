@@ -200,7 +200,10 @@ describe("THE-131: PostgreSQL Source Reconciliation, Historical Revisions & Tena
     });
 
     expect(report.timezoneAlignment.isAligned).toBe(false);
-    expect(report.timezoneAlignment.timezones).toEqual(["Europe/Berlin", "America/Los_Angeles"]);
+    expect([...report.timezoneAlignment.timezones].sort()).toEqual([
+      "America/Los_Angeles",
+      "Europe/Berlin",
+    ]);
 
     const sessionsComp = report.comparisons.find((c) => c.canonicalMetricKey === "ga4.sessions");
     expect(sessionsComp?.currentValue).toBe(540);

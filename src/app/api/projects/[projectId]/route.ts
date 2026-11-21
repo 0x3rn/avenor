@@ -2,6 +2,7 @@ import { getLogicalProjectById, updateLogicalProject } from "@avenor/auth";
 import { toAppError } from "@avenor/types";
 import { type NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth-server";
+import { sharedReportCache } from "@/lib/reports/cache";
 
 export async function GET(
   _request: NextRequest,
@@ -29,6 +30,12 @@ export async function PATCH(
     const project = await updateLogicalProject(session, projectId, body, {
       expectedWorkspaceId: session?.activeWorkspace.id,
     });
+    if (session?.activeOrganizationId && session.activeWorkspace.id) {
+      sharedReportCache.invalidateWorkspace(
+        session.activeOrganizationId,
+        session.activeWorkspace.id,
+      );
+    }
     return NextResponse.json({ project }, { status: 200 });
   } catch (err) {
     const appErr = toAppError(err);

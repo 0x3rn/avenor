@@ -17,7 +17,7 @@ describe("THE-147: Private MVP Security, Schema & Release Readiness Gate", () =>
       NODE_ENV: "production",
       DATABASE_URL: "postgresql://user:secret@ep-prod.neon.tech/neondb?sslmode=require",
       BETTER_AUTH_SECRET: fakeAuthSecret,
-      AVENOR_ENCRYPTION_MASTER_KEY: fakeMasterKey,
+      ENCRYPTION_MASTER_KEY: fakeMasterKey,
       AVENOR_JOB_SIGNING_SECRET: "job-signing-secret-24-chars-min",
       AVENOR_PRIVATE_ACCESS_MODE: "allowlist",
       AVENOR_ALLOWED_SIGNUP_EMAILS: "owner@avenor.corstack.dev",
@@ -43,7 +43,7 @@ describe("THE-147: Private MVP Security, Schema & Release Readiness Gate", () =>
       NODE_ENV: "production",
       DATABASE_URL: "",
       BETTER_AUTH_SECRET: "short",
-      AVENOR_ENCRYPTION_MASTER_KEY: "not-hex",
+      ENCRYPTION_MASTER_KEY: "not-hex",
       AVENOR_PRIVATE_ACCESS_MODE: "open",
       NEXT_PUBLIC_APP_URL: "http://localhost:3000",
     });

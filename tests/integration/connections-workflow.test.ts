@@ -186,7 +186,7 @@ describe("Milestone 02 — Provider Catalog, Connection Wizard & Resource Mappin
 
     expect(ownerMarkup).toContain("Signal Atlas Read-Only Provider Catalog");
     expect(ownerMarkup).toContain("Active in Sandbox (M02)");
-    expect(ownerMarkup).toContain("Planned • M06");
+    expect(ownerMarkup).toContain("OAuth &amp; Mapping Ready");
     expect(ownerMarkup).toContain("Connect Provider");
 
     const viewerMarkup = renderToStaticMarkup(

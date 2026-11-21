@@ -21,6 +21,7 @@ async function ProjectDetailPageContent({ params }: { params: Promise<{ projectI
       getLogicalProjectById(session, projectId, governance.workspace.id),
       getProjectControlCenterOverview(session, projectId, {
         preset: "28d",
+        autoHydrateIfEmpty: false,
       }),
     ]);
   } catch {

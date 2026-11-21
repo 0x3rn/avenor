@@ -2,6 +2,7 @@ import { createLogicalProject, listWorkspaceProjects } from "@avenor/auth";
 import { toAppError } from "@avenor/types";
 import { type NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth-server";
+import { sharedReportCache } from "@/lib/reports/cache";
 
 export async function GET(request: NextRequest) {
   try {
@@ -28,6 +29,9 @@ export async function POST(request: NextRequest) {
     const body = (await request.json()) as { workspaceId?: string } & Record<string, unknown>;
     const workspaceId = body.workspaceId ?? session?.activeWorkspace.id ?? "";
     const project = await createLogicalProject(session, workspaceId, body);
+    if (session?.activeOrganizationId && workspaceId) {
+      sharedReportCache.invalidateWorkspace(session.activeOrganizationId, workspaceId);
+    }
     return NextResponse.json({ project }, { status: 201 });
   } catch (err) {
     const appErr = toAppError(err);

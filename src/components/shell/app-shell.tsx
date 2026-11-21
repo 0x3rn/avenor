@@ -263,8 +263,8 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
   const canCreateWorkspace = activeWorkspace.role === "OWNER" || activeWorkspace.role === "ADMIN";
 
   const renderNavigationContent = (isMobileDrawer: boolean) => (
-    <div className="flex h-full flex-col justify-between">
-      <div className="space-y-6 p-4">
+    <div className="flex h-full flex-col justify-between overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-5 p-4">
         {/* Brand + Mobile Close */}
         <div className="flex items-center justify-between px-2">
           <Link
@@ -430,7 +430,7 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
       </div>
 
       {/* Footer Read-Only Guarantee & User Identity */}
-      <div className="border-t border-[#DFE6F0] p-4 space-y-3 bg-[#FFFFFF]">
+      <div className="shrink-0 border-t border-[#DFE6F0] p-4 space-y-3 bg-[#FFFFFF]">
         <div className="flex items-start gap-2 rounded-[10px] border border-[#DFE6F0] bg-[#E7F6F7]/60 px-3 py-2">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#168E99]" aria-hidden="true" />
           <div className="text-[11px] leading-snug text-[#30415D]">

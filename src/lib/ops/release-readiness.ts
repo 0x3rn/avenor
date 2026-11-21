@@ -65,7 +65,7 @@ export function evaluatePrivateMvpReleaseReadiness(
   });
 
   // 3. Vault AES-256-GCM Master Key (64 hex chars = 32 bytes)
-  const masterKey = (rawEnv.AVENOR_ENCRYPTION_MASTER_KEY ?? "").trim();
+  const masterKey = (rawEnv.ENCRYPTION_MASTER_KEY ?? "").trim();
   const masterKeyValid = /^[0-9a-fA-F]{64}$/.test(masterKey);
   checks.push({
     key: "security.vault_master_key",
@@ -73,8 +73,8 @@ export function evaluatePrivateMvpReleaseReadiness(
     title: "Credential Vault AES-256-GCM Master Key",
     status: masterKeyValid ? "PASS" : "FAIL",
     detail: masterKeyValid
-      ? "AVENOR_ENCRYPTION_MASTER_KEY is a valid 256-bit (64-hex) key."
-      : "AVENOR_ENCRYPTION_MASTER_KEY must be a 64-character hex string (32 random bytes).",
+      ? "ENCRYPTION_MASTER_KEY is a valid 256-bit (64-hex) key."
+      : "ENCRYPTION_MASTER_KEY must be a 64-character hex string (32 random bytes).",
   });
 
   // 4. Job signing secret
@@ -182,12 +182,12 @@ export function buildRecoveryAndRollbackRunbook(): readonly RecoveryRunbookSecti
         "Identify the target UTC timestamp prior to accidental deletion or schema corruption.",
         "Create an isolated Neon restore branch (`neon branches create --parent main --timestamp <ISO_UTC> --name restore-verify-<date>`).",
         "Validate row integrity across users, workspaces, logical_projects, provider_connections, resource_mappings, and metric_observations on the restore branch.",
-        "Verify `pnpm db:status` reports zero pending or missing tables and verify encrypted credentials decrypt cleanly using the preserved `AVENOR_ENCRYPTION_MASTER_KEY`.",
+        "Verify `pnpm db:status` reports zero pending or missing tables and verify encrypted credentials decrypt cleanly using the preserved `ENCRYPTION_MASTER_KEY`.",
         "Switch production `DATABASE_URL` to the verified branch only after smoke tests pass, and resume scheduled ingestion workers.",
       ],
       warnings: [
         "Never run destructive reset or truncate commands against the production branch.",
-        "Database backups alone cannot decrypt `provider_credentials` without matching `AVENOR_ENCRYPTION_MASTER_KEY` key versions.",
+        "Database backups alone cannot decrypt `provider_credentials` without matching `ENCRYPTION_MASTER_KEY` key versions.",
       ],
     },
     {

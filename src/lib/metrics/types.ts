@@ -27,6 +27,7 @@ export const METRIC_AGGREGATION_RULES = [
 export type MetricAggregationRule = (typeof METRIC_AGGREGATION_RULES)[number];
 
 export const METRIC_GRANULARITIES = [
+  "HOURLY",
   "DAILY",
   "WEEKLY",
   "MONTHLY",

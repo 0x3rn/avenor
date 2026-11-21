@@ -3,8 +3,7 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 const ARTIFACT_DIR =
-  process.env.PLAYWRIGHT_ARTIFACT_DIR ??
-  "C:/Users/divin/.gemini/antigravity/brain/b0fbef27-67c6-4272-8716-c2bb79f3fd59";
+  process.env.PLAYWRIGHT_ARTIFACT_DIR ?? path.resolve(process.cwd(), "test-results/e2e-artifacts");
 fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 test.describe("Milestone 02 — Read-Only Provider Framework & Security E2E Journey (THE-120 / THE-121)", () => {
@@ -44,11 +43,11 @@ test.describe("Milestone 02 — Read-Only Provider Framework & Security E2E Jour
     await expect(page.getByTestId("connections-readiness-page")).toBeVisible();
     await expect(page.getByTestId("provider-catalog-section")).toBeVisible();
 
-    // Planned providers are non-clickable badges, not fake buttons
-    await expect(page.getByTestId("planned-provider-badge-neon")).toContainText("Planned • M07");
-    await expect(page.getByTestId("planned-provider-badge-gcp-billing")).toContainText(
-      "Planned • M06",
-    );
+    // Implemented providers across milestones expose honest read-only connect controls
+    await expect(page.getByTestId("catalog-card-neon")).toBeVisible();
+    await expect(page.getByTestId("connect-provider-neon")).toBeVisible();
+    await expect(page.getByTestId("catalog-card-gcp-billing")).toBeVisible();
+    await expect(page.getByTestId("connect-provider-gcp-billing")).toBeVisible();
 
     // Filter catalog by category and search
     await page.getByTestId("catalog-filter-analytics").click();

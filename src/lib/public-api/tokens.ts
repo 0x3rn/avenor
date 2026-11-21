@@ -85,7 +85,7 @@ export function hashPublicApiToken(plaintext: string): string {
 }
 
 function deriveEncryptionKey(): Buffer {
-  const raw = process.env.AVENOR_ENCRYPTION_MASTER_KEY?.trim() ?? "";
+  const raw = process.env.ENCRYPTION_MASTER_KEY?.trim() ?? "";
   if (/^[0-9a-f]{64}$/i.test(raw)) {
     return Buffer.from(raw, "hex");
   }

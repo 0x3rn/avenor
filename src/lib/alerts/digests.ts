@@ -302,7 +302,7 @@ export async function deliverSignedOutboundWebhook(options: {
 
 function encryptChannelSecret(plaintext: string): string {
   const keyMaterial =
-    process.env.AVENOR_ENCRYPTION_MASTER_KEY ??
+    process.env.ENCRYPTION_MASTER_KEY ??
     process.env.BETTER_AUTH_SECRET ??
     "avenor-local-dev-channel-key-material-32bytes";
   const key = crypto.createHash("sha256").update(keyMaterial).digest();

@@ -6,7 +6,9 @@ import { requireAuthenticatedAppContext } from "@/lib/workspace-context";
 
 async function DashboardPageContent() {
   const { session, governance } = await requireAuthenticatedAppContext();
-  const overview = await getWorkspacePortfolioOverview(session);
+  const overview = await getWorkspacePortfolioOverview(session, {
+    autoHydrateIfEmpty: false,
+  });
 
   return (
     <PortfolioOverviewClient

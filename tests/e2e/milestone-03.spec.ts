@@ -3,8 +3,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 const ARTIFACT_DIR =
-  process.env.PLAYWRIGHT_ARTIFACT_DIR ??
-  "C:/Users/divin/.gemini/antigravity/brain/b0fbef27-67c6-4272-8716-c2bb79f3fd59";
+  process.env.PLAYWRIGHT_ARTIFACT_DIR ?? path.resolve(process.cwd(), "test-results/e2e-artifacts");
 fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 async function assertNoHorizontalOverflow(page: Page, label: string) {

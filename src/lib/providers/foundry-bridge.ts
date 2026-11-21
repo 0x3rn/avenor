@@ -79,7 +79,7 @@ export function resolveFoundryOneBridgeConfig(
   // Enforce strict credential separation from Avenor auth/vault secrets
   const forbiddenSharedSecrets = [
     env.BETTER_AUTH_SECRET,
-    env.AVENOR_ENCRYPTION_MASTER_KEY,
+    env.ENCRYPTION_MASTER_KEY,
     env.AVENOR_JOB_SIGNING_SECRET,
     env.LEMON_SQUEEZY_API_KEY,
   ].filter((v): v is string => Boolean(v && v.trim().length > 0));
