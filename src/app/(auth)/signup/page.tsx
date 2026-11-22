@@ -133,7 +133,7 @@ export default function SignupPage() {
               id="signup-organization"
               name="organizationName"
               type="text"
-              placeholder="Acme Studio"
+              placeholder="Harbor Digital"
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
             />

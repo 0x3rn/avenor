@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Signal Atlas Light Theme Palette (Master Product Design Brief Section 03) */
+  /* Avenor Calm Light Theme Tokens */
   --canvas: #f7f9fc;
   --surface-primary: #ffffff;
   --surface-secondary: #f0f4fa;
@@ -12,17 +12,15 @@
   --border-default: #dfe6f0;
   --border-strong: #c7d2e3;
 
-  /* Primary Indigo Accent */
+  /* Single Primary Accent */
   --accent-primary: #5157d9;
   --accent-primary-hover: #4047bd;
   --accent-primary-soft: #eef0ff;
   --accent-primary-border: #ced3ff;
 
-  /* Secondary Signal Teal Accent */
+  /* Semantic Status Tokens */
   --signal-teal: #168e99;
   --signal-teal-soft: #e7f6f7;
-
-  /* Semantic Status Tokens */
   --status-success: #147d63;
   --status-success-soft: #e7f6ef;
   --status-warning: #a66a16;
@@ -30,18 +28,9 @@
   --status-critical: #bf4256;
   --status-critical-soft: #fdecef;
 
-  /* Dark Showcase Surface Tokens */
-  --showcase-bg: #10192b;
-  --showcase-surface: #19243b;
-  --showcase-ink-primary: #f8fafc;
-  --showcase-ink-secondary: #cbd5e1;
-
-  /* Geometry, Radius & Elevation Tokens */
+  /* Geometry & Elevation Tokens */
   --radius-control: 10px;
   --radius-card: 16px;
-  --radius-dialog: 16px;
-  --radius-showcase: 16px;
-  --radius-badge: 10px;
   --shadow-card: 0 1px 2px rgba(23, 36, 58, 0.04);
   --shadow-frame: 0 16px 40px rgba(23, 36, 58, 0.07);
 }
@@ -68,57 +57,55 @@
   --color-status-warning-soft: var(--status-warning-soft);
   --color-status-critical: var(--status-critical);
   --color-status-critical-soft: var(--status-critical-soft);
-  --color-showcase-bg: var(--showcase-bg);
-  --color-showcase-surface: var(--showcase-surface);
-  --color-showcase-ink-primary: var(--showcase-ink-primary);
-  --color-showcase-ink-secondary: var(--showcase-ink-secondary);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  background-color: var(--canvas);
-  color: var(--ink-body);
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  html {
+    background-color: var(--canvas);
+    color: var(--ink-body);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-body {
-  background-color: var(--canvas);
-  color: var(--ink-body);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.65;
-  margin: 0;
-  overflow-x: hidden;
-}
+  body {
+    background-color: var(--canvas);
+    color: var(--ink-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+    overflow-x: hidden;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--ink-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

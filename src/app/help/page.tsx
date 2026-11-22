@@ -13,11 +13,11 @@ export default function HelpCenterPage() {
     <PublicSiteShell>
       <div className="mx-auto max-w-[1040px] px-4 sm:px-6 py-14 sm:py-20 text-[#17243A] space-y-10">
         <div className="space-y-3 max-w-2xl">
-          <p className="text-[14px] font-semibold text-[#5157D9] m-0">Help and support</p>
-          <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] m-0">
+          <p className="text-[14px] font-semibold text-[#5157D9]">Help and support</p>
+          <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em]">
             Get help with Avenor
           </h1>
-          <p className="text-[17px] leading-[1.65] text-[#30415D] m-0">
+          <p className="text-[17px] leading-[1.65] text-[#30415D]">
             Read quick answers below, or send us a message about setup, billing, or a bug. [CONFIRM:
             support hours and typical reply time, e.g., Monday to Friday within 1 business day.]
           </p>
@@ -25,37 +25,37 @@ export default function HelpCenterPage() {
 
         <section className="grid grid-cols-1 gap-5 md:grid-cols-2 text-[15px] leading-[1.6]">
           <div className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 space-y-2 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-            <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
+            <h2 className="text-[17px] font-semibold text-[#17243A]">
               Can Avenor change my cloud, site, or database?
             </h2>
-            <p className="text-[#30415D] m-0">
+            <p className="text-[#30415D]">
               No. Every connection is strictly read-only. Avenor never runs queries on your customer
               tables, changes DNS settings, edits cloud budgets, or deploys code.
             </p>
           </div>
           <div className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 space-y-2 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-            <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
+            <h2 className="text-[17px] font-semibold text-[#17243A]">
               Are Avenor bills mixed with my cloud bills?
             </h2>
-            <p className="text-[#30415D] m-0">
+            <p className="text-[#30415D]">
               Never. Your Avenor plan is billed separately through Lemon Squeezy. The cloud spending
               screens only show read-only cost reports from providers like Google Cloud or Vercel.
             </p>
           </div>
           <div className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 space-y-2 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-            <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
+            <h2 className="text-[17px] font-semibold text-[#17243A]">
               Why does a metric say “Not connected” instead of 0?
             </h2>
-            <p className="text-[#30415D] m-0">
+            <p className="text-[#30415D]">
               Avenor only shows 0 when a connected tool genuinely reported zero. If a tool is not
               connected, delayed, or needs permission, we label it clearly so you are never misled.
             </p>
           </div>
           <div className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 space-y-2 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-            <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
+            <h2 className="text-[17px] font-semibold text-[#17243A]">
               What happens if I cancel or downgrade?
             </h2>
-            <p className="text-[#30415D] m-0">
+            <p className="text-[#30415D]">
               You keep paid features until the end of your current billing period, and we never
               delete your saved history when you move to the Free plan.
             </p>

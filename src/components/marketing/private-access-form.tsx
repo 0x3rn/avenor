@@ -66,11 +66,11 @@ export function PrivateAccessRequestForm() {
     <div
       id="request-access"
       data-testid="private-access-request-card"
-      className="mx-auto mt-8 max-w-xl rounded-[16px] border border-[#2E4066] bg-[#162138] p-6 text-left space-y-4"
+      className="mx-auto mt-8 max-w-xl rounded-[16px] border border-[#DFE6F0] bg-[#F7F9FC] p-6 text-left space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[16px] font-semibold text-[#F8FAFC]">
-          <Lock className="h-4 w-4 text-[#7C83FF]" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-[16px] font-semibold text-[#17243A]">
+          <Lock className="h-4 w-4 text-[#5157D9]" aria-hidden="true" />
           <span>Request early access</span>
         </div>
         <Badge tone="indigo">Early preview</Badge>
@@ -80,9 +80,9 @@ export function PrivateAccessRequestForm() {
         <div
           role="status"
           data-testid="private-access-confirmation"
-          className="flex items-start gap-2.5 rounded-[10px] border border-[#147D63] bg-[#0F2A24] p-4 text-[14px] leading-[1.55] text-[#B9E6D2]"
+          className="flex items-start gap-2.5 rounded-[10px] border border-[#B9E6D2] bg-[#E7F6EF] p-4 text-[14px] leading-[1.55] text-[#147D63]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#34D399]" aria-hidden="true" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#147D63]" aria-hidden="true" />
           <span>{confirmationMessage}</span>
         </div>
       ) : (
@@ -91,7 +91,7 @@ export function PrivateAccessRequestForm() {
             <div>
               <label
                 htmlFor="access-request-name"
-                className="block text-[14px] font-medium text-[#E2E8F0] mb-1.5"
+                className="block text-[14px] font-medium text-[#17243A] mb-1.5"
               >
                 Your name
               </label>
@@ -100,15 +100,14 @@ export function PrivateAccessRequestForm() {
                 name="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ada Lovelace"
+                placeholder="Morgan Reid"
                 required
-                className="bg-[#0F172A] border-[#334155] text-[#F8FAFC] placeholder:text-[#94A3B8]"
               />
             </div>
             <div>
               <label
                 htmlFor="access-request-email"
-                className="block text-[14px] font-medium text-[#E2E8F0] mb-1.5"
+                className="block text-[14px] font-medium text-[#17243A] mb-1.5"
               >
                 Email address
               </label>
@@ -120,7 +119,6 @@ export function PrivateAccessRequestForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
                 required
-                className="bg-[#0F172A] border-[#334155] text-[#F8FAFC] placeholder:text-[#94A3B8]"
               />
             </div>
           </div>
@@ -130,7 +128,7 @@ export function PrivateAccessRequestForm() {
               aria-label="How many websites or apps you run"
               value={productCountHint}
               onChange={(e) => setProductCountHint(e.target.value)}
-              className="h-11 rounded-[10px] border border-[#334155] bg-[#0F172A] px-3 text-[14px] text-[#E2E8F0]"
+              className="h-11 rounded-[10px] border border-[#C7D2E3] bg-[#FFFFFF] px-3 text-[14px] text-[#17243A]"
             >
               <option value="1 product">Running 1 website or app</option>
               <option value="2-5 products">Running 2 to 5 websites or apps</option>
@@ -142,12 +140,12 @@ export function PrivateAccessRequestForm() {
           </div>
 
           {errorMessage ? (
-            <p role="alert" className="text-[14px] text-[#FDA4AF] m-0">
+            <p role="alert" className="text-[14px] font-medium text-[#BF4256] m-0">
               {errorMessage}
             </p>
           ) : null}
 
-          <p className="text-[14px] leading-[1.5] text-[#CBD5E1] m-0">
+          <p className="text-[14px] leading-[1.5] text-[#475569] m-0">
             We only use your email to let you know when your invite is ready. We never sell or share
             it.
           </p>

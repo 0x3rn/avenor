@@ -21,11 +21,11 @@ export default function SecurityPage() {
       <div className="mx-auto max-w-[1280px] space-y-12 px-4 sm:px-6 py-14 sm:py-20 text-[#17243A]">
         <div className="border-b border-[#DFE6F0] pb-8">
           <div className="space-y-4 max-w-3xl">
-            <p className="text-[14px] font-semibold text-[#147D63] m-0">Security</p>
-            <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] m-0">
+            <p className="text-[14px] font-semibold text-[#147D63]">Security</p>
+            <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em]">
               How Avenor protects your accounts and data.
             </h1>
-            <p className="text-[17px] leading-[1.65] text-[#30415D] m-0">
+            <p className="text-[17px] leading-[1.65] text-[#30415D]">
               Avenor is built to be strictly read-only. It can read traffic, costs, usage, and
               uptime from the tools you connect, but it can never deploy code, change DNS, edit
               databases, change cloud budgets, or modify settings in your accounts.
@@ -34,13 +34,13 @@ export default function SecurityPage() {
         </div>
 
         <section className="rounded-[16px] border border-[#F5D9A6] bg-[#FFF5E5] p-6 sm:p-7 text-[16px] leading-[1.65] text-[#5C3A08] space-y-2">
-          <h2 className="text-[18px] font-semibold text-[#17243A] m-0">Honest audit status</h2>
+          <h2 className="text-[18px] font-semibold text-[#17243A]">Honest audit status</h2>
           <p className="m-0">
             We follow OWASP security engineering practices and test our read-only boundaries
             automatically. Avenor does not currently hold SOC 2 or ISO 27001 certification, and an
             independent third-party security review is planned before general release.
           </p>
-          <p className="text-[14px] text-[#5C3A08] m-0">
+          <p className="text-[14px] text-[#5C3A08]">
             Internal automated security checks:{" "}
             <strong>
               {gate.internalAuditPassed
@@ -53,8 +53,8 @@ export default function SecurityPage() {
 
         <section className="space-y-5">
           <div className="max-w-2xl space-y-2">
-            <h2 className="text-[24px] font-semibold m-0">Core protections</h2>
-            <p className="text-[16px] leading-[1.65] text-[#30415D] m-0">
+            <h2 className="text-[24px] font-semibold">Core protections</h2>
+            <p className="text-[16px] leading-[1.65] text-[#30415D]">
               These safeguards run across every workspace to keep accounts isolated and credentials
               private.
             </p>
@@ -65,11 +65,9 @@ export default function SecurityPage() {
                 key={ctrl.asvsRef}
                 className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 shadow-[0_1px_2px_rgba(23,36,58,0.04)]"
               >
-                <p className="text-[14px] font-medium text-[#5157D9] m-0">{ctrl.domain}</p>
-                <h3 className="mt-1.5 text-[17px] font-semibold text-[#17243A] m-0">
-                  {ctrl.asvsRef}
-                </h3>
-                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#30415D] m-0">
+                <p className="text-[14px] font-medium text-[#5157D9]">{ctrl.domain}</p>
+                <h3 className="mt-1.5 text-[17px] font-semibold text-[#17243A]">{ctrl.asvsRef}</h3>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#30415D]">
                   {ctrl.controlSummary}
                 </p>
               </div>
@@ -79,10 +77,10 @@ export default function SecurityPage() {
 
         <section className="space-y-4">
           <div className="max-w-3xl space-y-2">
-            <h2 className="text-[24px] font-semibold m-0">
+            <h2 className="text-[24px] font-semibold">
               What Avenor can read—and cannot change—for each tool
             </h2>
-            <p className="text-[16px] leading-[1.65] text-[#30415D] m-0">
+            <p className="text-[16px] leading-[1.65] text-[#30415D]">
               Every integration requests only the minimum read-only permissions needed and blocks
               write actions by design.
             </p>
@@ -114,7 +112,7 @@ export default function SecurityPage() {
         </section>
 
         <section className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 sm:p-7 text-[16px] leading-[1.65] text-[#30415D] space-y-2 max-w-3xl shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-          <h2 className="text-[19px] font-semibold text-[#17243A] m-0">Report a security issue</h2>
+          <h2 className="text-[19px] font-semibold text-[#17243A]">Report a security issue</h2>
           <p className="m-0">
             If you spot a security problem, let us know through the{" "}
             <Link href="/contact" className="font-medium text-[#5157D9] underline">

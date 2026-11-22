@@ -17,11 +17,11 @@ export default function PublicPricingPage() {
     <PublicSiteShell>
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-14 sm:py-20 text-[#17243A] space-y-12">
         <div className="max-w-2xl space-y-4">
-          <p className="text-[14px] font-semibold text-[#5157D9] m-0">Pricing</p>
-          <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] m-0">
+          <p className="text-[14px] font-semibold text-[#5157D9]">Pricing</p>
+          <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em]">
             Simple plans for the websites and apps you run.
           </h1>
-          <p className="text-[17px] leading-[1.65] text-[#30415D] m-0">
+          <p className="text-[17px] leading-[1.65] text-[#30415D]">
             You pay one flat price per workspace. Every new workspace starts with a free 14-day Pro
             trial with no credit card needed. If you do not upgrade, your workspace switches back to
             the Free plan automatically with no charge.
@@ -43,20 +43,20 @@ export default function PublicPricingPage() {
                 <div className="space-y-5">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-[22px] font-semibold m-0">{plan.displayName}</h2>
+                      <h2 className="text-[22px] font-semibold">{plan.displayName}</h2>
                       {isPro ? (
                         <span className="rounded-[10px] bg-[#5157D9] px-2.5 py-0.5 text-[13px] font-semibold text-white">
                           Most popular
                         </span>
                       ) : null}
                     </div>
-                    <p className="text-[15px] leading-[1.55] text-[#475569] m-0">
+                    <p className="text-[15px] leading-[1.55] text-[#475569]">
                       {plan.audienceLabel}
                     </p>
                   </div>
 
                   <div className="space-y-1 pt-3 border-t border-[#DFE6F0] tabular-nums">
-                    <p className="text-[38px] font-semibold font-mono leading-tight m-0">
+                    <p className="text-[38px] font-semibold font-mono leading-tight">
                       ${plan.monthlyPriceUsd}
                       <span className="text-[15px] font-sans font-normal text-[#475569]">
                         {" "}
@@ -64,12 +64,12 @@ export default function PublicPricingPage() {
                       </span>
                     </p>
                     {plan.annualTotalUsd > 0 ? (
-                      <p className="text-[14px] text-[#147D63] font-medium m-0">
+                      <p className="text-[14px] text-[#147D63] font-medium">
                         Or ${plan.annualTotalUsd}/year (${plan.annualMonthlyEquivalentUsd}/month —
                         save ${plan.annualSavingsUsd} a year)
                       </p>
                     ) : (
-                      <p className="text-[14px] text-[#475569] m-0">
+                      <p className="text-[14px] text-[#475569]">
                         Free forever. No credit card required.
                       </p>
                     )}
@@ -182,7 +182,7 @@ export default function PublicPricingPage() {
         </div>
 
         <div className="rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-6 sm:p-8 text-[16px] leading-[1.65] text-[#30415D] space-y-2 max-w-4xl shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-          <h2 className="text-[18px] font-semibold text-[#17243A] m-0">
+          <h2 className="text-[18px] font-semibold text-[#17243A]">
             No surprise overages, and separate from your cloud bills
           </h2>
           <p className="m-0">

@@ -16,11 +16,11 @@ export default function GlobalRouteError({
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="space-y-2.5">
-          <p className="text-[14px] font-semibold text-[#BF4256] m-0">Something went wrong</p>
-          <h1 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#17243A] m-0">
+          <p className="text-[14px] font-semibold text-[#BF4256]">Something went wrong</p>
+          <h1 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#17243A]">
             We couldn&apos;t load this page.
           </h1>
-          <p className="text-[15px] leading-[1.6] text-[#475569] m-0">
+          <p className="text-[15px] leading-[1.6] text-[#475569]">
             This is a temporary issue on our side. Your saved workspace data and connected tools
             were not affected.
           </p>

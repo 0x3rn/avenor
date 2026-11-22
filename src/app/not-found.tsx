@@ -11,11 +11,11 @@ export default function NotFound() {
             <Compass className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-2.5">
-            <p className="text-[14px] font-semibold text-[#5157D9] m-0">Page not found</p>
-            <h1 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#17243A] m-0">
+            <p className="text-[14px] font-semibold text-[#5157D9]">Page not found</p>
+            <h1 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#17243A]">
               We couldn&apos;t find that page.
             </h1>
-            <p className="text-[15px] leading-[1.6] text-[#475569] m-0">
+            <p className="text-[15px] leading-[1.6] text-[#475569]">
               The link may be out of date, or the page may have moved. Use one of the options below
               to get back on track.
             </p>

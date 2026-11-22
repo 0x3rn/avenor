@@ -12,17 +12,17 @@ export default function PrivacyPolicyPage() {
     <PublicSiteShell>
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-14 sm:py-20 text-[#17243A] space-y-10">
         <div className="space-y-3 border-b border-[#DFE6F0] pb-6">
-          <p className="text-[14px] font-semibold text-[#5157D9] m-0">Privacy policy</p>
-          <h1 className="text-[36px] sm:text-[40px] font-semibold leading-[1.15] tracking-[-0.025em] m-0">
+          <p className="text-[14px] font-semibold text-[#5157D9]">Privacy policy</p>
+          <h1 className="text-[36px] sm:text-[40px] font-semibold leading-[1.15] tracking-[-0.025em]">
             How Avenor handles your data
           </h1>
-          <p className="text-[15px] text-[#475569] m-0">
+          <p className="text-[15px] text-[#475569]">
             Version 2026-11-v1 · [CONFIRM: Company legal name and contact address]
           </p>
         </div>
 
         <section className="space-y-4 text-[16px] leading-[1.7] text-[#30415D] max-w-[68ch]">
-          <h2 className="text-[21px] font-semibold text-[#17243A] pt-2 m-0">
+          <h2 className="text-[21px] font-semibold text-[#17243A] pt-2">
             1. What Avenor reads from your connected tools
           </h2>
           <p className="m-0">
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
             before saving summary metrics.
           </p>
 
-          <h2 className="text-[21px] font-semibold text-[#17243A] pt-4 m-0">
+          <h2 className="text-[21px] font-semibold text-[#17243A] pt-4">
             2. How your credentials are stored and removed
           </h2>
           <p className="m-0">
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
             credentials from our database, and clears cached reports for that workspace.
           </p>
 
-          <h2 className="text-[21px] font-semibold text-[#17243A] pt-4 m-0">
+          <h2 className="text-[21px] font-semibold text-[#17243A] pt-4">
             3. Exporting or deleting your data
           </h2>
           <p className="m-0">
