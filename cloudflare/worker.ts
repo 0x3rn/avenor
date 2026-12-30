@@ -3,6 +3,7 @@ import {
   authorizeWorkspaceAccess,
   buildGoogleAuthorizeUrl,
   completeOAuthCallback,
+  completePasswordReset,
   completeUserOnboarding,
   createGoogleOAuthRefreshHandler,
   createGoogleOAuthTokenExchangeHandler,
@@ -34,6 +35,36 @@ import {
 import { resolveGoogleApiMode } from "@avenor/config";
 import { AppError, ERROR_CODES, type ReadOnlyProviderContext, toAppError } from "@avenor/types";
 import {
+  createDigestSchedule,
+  listDigestSchedules,
+  registerOutboundChannel,
+  runDigestScheduleIdempotently,
+} from "../src/lib/alerts/digests";
+import { sendPasswordResetEmail, sendVerificationEmail } from "../src/lib/alerts/email-transport";
+import {
+  createAlertRule,
+  evaluateAndDispatchWorkspaceAlerts,
+  getNotificationPreferences,
+  listWorkspaceAlertsAndNotifications,
+  markInAppNotificationRead,
+  updateNotificationPreferences,
+} from "../src/lib/alerts/service";
+import {
+  activateCardFreeProTrial,
+  createLemonSqueezyCheckoutSession,
+  getWorkspaceEffectiveEntitlements,
+  listWorkspaceSubscriptionInvoices,
+  processLemonSqueezyWebhookEvent,
+} from "../src/lib/billing/lemon-squeezy";
+import { AVENOR_PLAN_CATALOG, type AvenorBillingInterval } from "../src/lib/billing/plan-catalog";
+import { getWorkspaceUsageAndQuotaReport } from "../src/lib/billing/quotas";
+import {
+  type CreateCostSpendingThresholdInput,
+  createCostSpendingThreshold,
+  evaluateCostSpendingThresholds,
+  listCostSpendingThresholds,
+} from "../src/lib/billing/thresholds";
+import {
   discoverAndPersistConnectionResources,
   getWorkspaceConnectionDetail,
   listWorkspaceConnections,
@@ -41,7 +72,41 @@ import {
   unmapResourceFromProject,
   validateConnectionHealth,
 } from "../src/lib/connections";
+import { runScheduledMaintenanceTick, verifyCronAuthorization } from "../src/lib/cron/runner";
+import {
+  createHistoricalDataExportJob,
+  downloadExportArtifactWithToken,
+  executeWorkspaceRetentionCleanup,
+  getWorkspaceRetentionPolicy,
+  listWorkspaceExportJobs,
+  updateWorkspaceRetentionPolicy,
+} from "../src/lib/exports/service";
 import { getProjectSyncStatusSummary, triggerProjectIngestionAction } from "../src/lib/ingestion";
+import {
+  evaluateAndPersistProjectAnomaly,
+  listWorkspaceAnomalies,
+  type StatisticalAnomalyInput,
+  updateAnomalyStatus,
+} from "../src/lib/intelligence/anomalies";
+import {
+  generateAndPersistInsightSummary,
+  type InsightEvidenceItem,
+  listWorkspaceInsights,
+} from "../src/lib/intelligence/insights";
+import {
+  assertPrivateSignupAllowed,
+  getOnboardingProgress,
+  type OnboardingStepKey,
+  submitPrivateAccessRequest,
+  upsertOnboardingProgress,
+} from "../src/lib/onboarding/private-access";
+import {
+  deletePersonalAccountSafely,
+  deleteWorkspaceCascade,
+  exportPersonalAccountData,
+  listUserPrivacyConsents,
+  recordPrivacyConsent,
+} from "../src/lib/privacy/compliance";
 import {
   BIGQUERY_BILLING_EXPORT_ONBOARDING_STEPS,
   completeBigQueryBillingExportOnboarding,
@@ -52,42 +117,6 @@ import {
   syncBigQueryBillingCostLedger,
   verifyAndMinimizeGitHubWebhook,
 } from "../src/lib/providers";
-import {
-  activateCardFreeProTrial,
-  createLemonSqueezyCheckoutSession,
-  getWorkspaceEffectiveEntitlements,
-  listWorkspaceSubscriptionInvoices,
-  processLemonSqueezyWebhookEvent,
-} from "../src/lib/billing/lemon-squeezy";
-import { getWorkspaceUsageAndQuotaReport } from "../src/lib/billing/quotas";
-import { AVENOR_PLAN_CATALOG, type AvenorBillingInterval } from "../src/lib/billing/plan-catalog";
-import {
-  type CreateCostSpendingThresholdInput,
-  createCostSpendingThreshold,
-  evaluateCostSpendingThresholds,
-  listCostSpendingThresholds,
-} from "../src/lib/billing/thresholds";
-import {
-  createDigestSchedule,
-  listDigestSchedules,
-  registerOutboundChannel,
-  runDigestScheduleIdempotently,
-} from "../src/lib/alerts/digests";
-import {
-  createAlertRule,
-  evaluateAndDispatchWorkspaceAlerts,
-  getNotificationPreferences,
-  listWorkspaceAlertsAndNotifications,
-  markInAppNotificationRead,
-  updateNotificationPreferences,
-} from "../src/lib/alerts/service";
-import {
-  assertPrivateSignupAllowed,
-  getOnboardingProgress,
-  type OnboardingStepKey,
-  submitPrivateAccessRequest,
-  upsertOnboardingProgress,
-} from "../src/lib/onboarding/private-access";
 import {
   authenticatePublicApiToken,
   buildPublicApiOpenApiSpec,
@@ -100,14 +129,6 @@ import {
   revokeWorkspaceApiToken,
 } from "../src/lib/public-api/tokens";
 import {
-  getProjectBackendIntelligenceReport,
-  getWorkspaceBackendIntelligenceReport,
-} from "../src/lib/reports/backend-service";
-import {
-  buildPortfolioReconciliationMatrix,
-  type SourceConsoleBenchmarkEntry,
-} from "../src/lib/reports/mvp-reconciliation";
-import {
   getProjectOperationalTimeline,
   recordOperationalEvent,
 } from "../src/lib/reliability/correlation";
@@ -118,43 +139,14 @@ import {
   listWorkspaceReliabilitySnapshot,
   toggleUptimeMonitor,
 } from "../src/lib/reliability/uptime";
-import { getAndPersistProjectSecurityPosture } from "../src/lib/reports/security-posture";
-import { listWorkspaceSupportRequests, submitSupportRequest } from "../src/lib/support/service";
 import {
-  deletePersonalAccountSafely,
-  deleteWorkspaceCascade,
-  exportPersonalAccountData,
-  listUserPrivacyConsents,
-  recordPrivacyConsent,
-} from "../src/lib/privacy/compliance";
+  getProjectBackendIntelligenceReport,
+  getWorkspaceBackendIntelligenceReport,
+} from "../src/lib/reports/backend-service";
 import {
-  acceptWorkspaceInvitation,
-  createWorkspaceInvitation,
-  listProjectAccessGrants,
-  listWorkspaceInvitations,
-  removeWorkspaceMember,
-  revokeWorkspaceInvitation,
-  updateWorkspaceMemberRole,
-} from "../src/lib/team/memberships";
-import {
-  createHistoricalDataExportJob,
-  downloadExportArtifactWithToken,
-  executeWorkspaceRetentionCleanup,
-  getWorkspaceRetentionPolicy,
-  listWorkspaceExportJobs,
-  updateWorkspaceRetentionPolicy,
-} from "../src/lib/exports/service";
-import {
-  generateAndPersistInsightSummary,
-  type InsightEvidenceItem,
-  listWorkspaceInsights,
-} from "../src/lib/intelligence/insights";
-import {
-  evaluateAndPersistProjectAnomaly,
-  listWorkspaceAnomalies,
-  type StatisticalAnomalyInput,
-  updateAnomalyStatus,
-} from "../src/lib/intelligence/anomalies";
+  getProjectCostIntelligenceReport,
+  getWorkspaceCostIntelligenceReport,
+} from "../src/lib/reports/cost-service";
 import {
   createSavedReport,
   deleteSavedReport,
@@ -164,18 +156,14 @@ import {
   serializeReportToSafeCsv,
 } from "../src/lib/reports/custom-reports";
 import {
-  getProjectCostIntelligenceReport,
-  getWorkspaceCostIntelligenceReport,
-} from "../src/lib/reports/cost-service";
-import {
   getProjectGa4RealtimeTelemetry,
   getProjectGa4StandardTelemetry,
   parseGa4ReportSearchParams,
 } from "../src/lib/reports/ga4-service";
 import {
-  getProjectSearchConsoleTelemetry,
-  parseSearchConsoleReportParams,
-} from "../src/lib/reports/search-console-service";
+  buildPortfolioReconciliationMatrix,
+  type SourceConsoleBenchmarkEntry,
+} from "../src/lib/reports/mvp-reconciliation";
 import {
   getProjectControlCenterOverview,
   getWorkspacePortfolioOverview,
@@ -184,6 +172,21 @@ import {
   generateProjectReconciliationReport,
   type ProviderExpectedMetricBenchmark,
 } from "../src/lib/reports/reconciliation";
+import {
+  getProjectSearchConsoleTelemetry,
+  parseSearchConsoleReportParams,
+} from "../src/lib/reports/search-console-service";
+import { getAndPersistProjectSecurityPosture } from "../src/lib/reports/security-posture";
+import { listWorkspaceSupportRequests, submitSupportRequest } from "../src/lib/support/service";
+import {
+  acceptWorkspaceInvitation,
+  createWorkspaceInvitation,
+  listProjectAccessGrants,
+  listWorkspaceInvitations,
+  removeWorkspaceMember,
+  revokeWorkspaceInvitation,
+  updateWorkspaceMemberRole,
+} from "../src/lib/team/memberships";
 
 export interface CloudflareWorkerEnv {
   ASSETS?: {
@@ -272,12 +275,23 @@ async function handleApiRequest(request: Request, url: URL): Promise<Response> {
         const body = (await request.json()) as { email?: string };
         await assertPrivateSignupAllowed(String(body?.email ?? ""));
         const result = await registerUserWithDefaultOwnership(body, { ipAddress, userAgent });
-        return jsonResponse(
-          {
-            authenticated: true,
-            session: result.context,
+        try {
+          await sendVerificationEmail({
+            toEmail: result.context.user.email,
+            name: result.context.user.name,
             verificationToken: result.verificationToken,
-          },
+          });
+        } catch {
+          // Non-fatal mail failure
+        }
+        return jsonResponse(
+          process.env.NODE_ENV === "production"
+            ? { authenticated: true, session: result.context }
+            : {
+                authenticated: true,
+                session: result.context,
+                verificationToken: result.verificationToken,
+              },
           201,
           { "set-cookie": buildSessionSetCookie(result.rawSessionToken) },
         );
@@ -344,8 +358,40 @@ async function handleApiRequest(request: Request, url: URL): Promise<Response> {
             message: "Email address is required.",
           });
         }
-        await createPasswordResetRequest(body.email);
+        const resetReq = await createPasswordResetRequest(body.email);
+        if (resetReq.resetToken) {
+          try {
+            await sendPasswordResetEmail({
+              toEmail: body.email.trim().toLowerCase(),
+              resetToken: resetReq.resetToken,
+            });
+          } catch {
+            // Non-fatal mail failure
+          }
+        }
         return jsonResponse({ ok: true, requested: true }, 200);
+      }
+
+      if (action === "reset-password" && method === "POST") {
+        const body = (await request.json()) as {
+          email?: string;
+          token?: string;
+          newPassword?: string;
+        };
+        if (!body.email || !body.token || !body.newPassword) {
+          throw new AppError({
+            code: ERROR_CODES.VALIDATION_ERROR,
+            message: "Email, reset code, and new password are required.",
+          });
+        }
+        await completePasswordReset({
+          email: body.email,
+          token: body.token,
+          newPassword: body.newPassword,
+        });
+        return jsonResponse({ ok: true, reset: true }, 200, {
+          "set-cookie": buildClearSessionCookie(),
+        });
       }
 
       return jsonResponse(
@@ -397,6 +443,23 @@ async function handleApiRequest(request: Request, url: URL): Promise<Response> {
         webhookSecret,
       });
       return jsonResponse(result, 200);
+    }
+
+    if (pathname === "/api/cron/run" && (method === "GET" || method === "POST")) {
+      if (!(process.env.CRON_SECRET ?? "").trim()) {
+        return jsonResponse(
+          { error: { code: "CONFIG_ERROR", message: "CRON_SECRET is not configured." } },
+          503,
+        );
+      }
+      if (!verifyCronAuthorization(request.headers.get("authorization"))) {
+        return jsonResponse(
+          { error: { code: "UNAUTHENTICATED", message: "Invalid cron authorization." } },
+          401,
+        );
+      }
+      const summary = await runScheduledMaintenanceTick();
+      return jsonResponse({ ok: true, summary }, 200);
     }
 
     if (pathname === "/api/v1/openapi.json" && method === "GET") {
@@ -1785,6 +1848,21 @@ export default {
         return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
       }
 
+      if (/^\/projects\/[^/]+\/cost\/?$/.test(url.pathname)) {
+        const fallbackUrl = new URL("/projects/__project_detail__/cost.html", url.origin);
+        return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
+      }
+
+      if (/^\/projects\/[^/]+\/backend\/?$/.test(url.pathname)) {
+        const fallbackUrl = new URL("/projects/__project_detail__/backend.html", url.origin);
+        return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
+      }
+
+      if (/^\/projects\/[^/]+\/reliability\/?$/.test(url.pathname)) {
+        const fallbackUrl = new URL("/projects/__project_detail__/reliability.html", url.origin);
+        return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
+      }
+
       if (/^\/projects\/[^/]+\/?$/.test(url.pathname) && url.pathname !== "/projects/new") {
         const fallbackUrl = new URL("/projects/__project_detail__.html", url.origin);
         return env.ASSETS.fetch(new Request(fallbackUrl.toString(), request));
@@ -1803,5 +1881,14 @@ export default {
     }
 
     return new Response("Avenor Cloudflare Worker is running.", { status: 200 });
+  },
+
+  async scheduled(
+    _controller: unknown,
+    env: CloudflareWorkerEnv,
+    ctx: { waitUntil(promise: Promise<unknown>): void },
+  ): Promise<void> {
+    syncWorkerEnvToProcess(env);
+    ctx.waitUntil(runScheduledMaintenanceTick());
   },
 };

@@ -75,12 +75,20 @@ export default function ForgotPasswordPage() {
             title="Check your email"
             description={`If an account exists for ${email}, we sent a one-time reset link that expires in 60 minutes.`}
           />
-          <Link
-            href="/login"
-            className="inline-flex items-center justify-center h-10 px-4 rounded-[10px] bg-[#5157D9] text-white text-[14px] font-medium no-underline hover:bg-[#4047BD]"
-          >
-            Back to sign in
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center h-10 px-4 rounded-[10px] bg-[#5157D9] text-white text-[14px] font-medium no-underline hover:bg-[#4047BD]"
+            >
+              Back to sign in
+            </Link>
+            <Link
+              href="/reset-password"
+              className="inline-flex items-center justify-center h-10 px-4 rounded-[10px] border border-[#C7D2E3] bg-[#FFFFFF] text-[#17243A] text-[14px] font-medium no-underline hover:bg-[#F0F4FA]"
+            >
+              Have a reset code? Enter it here
+            </Link>
+          </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>

@@ -70,9 +70,15 @@ describe("THE-145: Baseline alert delivery, email template safety, quiet hours, 
   it("renders in-app inbox, persistent preferences, and honest transport delivery ledger", () => {
     render(
       <AlertsInboxView
+        workspaceId="ws_1"
         workspaceName="Core Workspace"
         organizationName="Corstack"
+        workspaceTimezone="UTC"
+        projects={[]}
+        canManageAlerts={true}
+        canManageChannels={true}
         initialRules={[]}
+        initialDigests={[]}
         initialIncidents={[
           {
             id: "ainc_1",

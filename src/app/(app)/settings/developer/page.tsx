@@ -1,10 +1,12 @@
+import { roleHasPermission } from "@avenor/types";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DeveloperSettingsClient } from "@/components/developer/developer-settings-client";
 import { getServerSession } from "@/lib/auth-server";
 import {
+  listOutgoingWebhookSubscriptions,
   listWorkspaceApiTokens,
   OUTGOING_WEBHOOK_EVENTS,
-  PUBLIC_API_SCOPES,
 } from "@/lib/public-api/tokens";
 
 export default async function DeveloperSettingsPage() {
@@ -13,7 +15,11 @@ export default async function DeveloperSettingsPage() {
     redirect("/login");
   }
 
-  const tokens = await listWorkspaceApiTokens(session);
+  const [tokens, webhooks] = await Promise.all([
+    listWorkspaceApiTokens(session),
+    listOutgoingWebhookSubscriptions(session),
+  ]);
+  const canManageDeveloper = roleHasPermission(session.activeWorkspace.role, "workspace:update");
 
   return (
     <div className="mx-auto max-w-5xl min-w-0 space-y-8">
@@ -37,51 +43,12 @@ export default async function DeveloperSettingsPage() {
         </Link>
       </header>
 
-      <section className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
-        <h2 className="text-[17px] font-semibold text-[#17243A] m-0">
-          Active &amp; Revoked Tokens
-        </h2>
-        <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#475569] m-0">
-          Plaintext tokens (<code className="font-mono text-[12.5px]">avpat_*</code>) are shown once
-          at creation and stored strictly as SHA-256 hashes. Available scopes:{" "}
-          <code className="font-mono text-[12.5px] break-words">
-            {PUBLIC_API_SCOPES.join(", ")}
-          </code>
-          .
-        </p>
-
-        {tokens.length === 0 ? (
-          <p className="mt-4 rounded-[10px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 text-[14px] text-[#475569] m-0">
-            No workspace API tokens issued yet. Create a scoped read-only token via{" "}
-            <code className="font-mono text-[13px] break-all">POST /api/developer/tokens</code>.
-          </p>
-        ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[540px] divide-y divide-[#DFE6F0] text-left text-[13px]">
-              <thead className="bg-[#F0F4FA] font-semibold text-[#17243A]">
-                <tr>
-                  <th className="px-3 py-2.5">Name</th>
-                  <th className="px-3 py-2.5">Prefix</th>
-                  <th className="px-3 py-2.5">Scopes</th>
-                  <th className="px-3 py-2.5">Status</th>
-                  <th className="px-3 py-2.5">Expires</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0F4FA]">
-                {tokens.map((tok) => (
-                  <tr key={tok.id}>
-                    <td className="px-3 py-2.5 font-medium text-[#17243A]">{tok.name}</td>
-                    <td className="px-3 py-2.5 font-mono">{tok.tokenPrefix}...</td>
-                    <td className="px-3 py-2.5 font-mono">{tok.scopes.join(", ")}</td>
-                    <td className="px-3 py-2.5">{tok.revokedAtIso ? "Revoked" : "Active"}</td>
-                    <td className="px-3 py-2.5">{tok.expiresAtIso ?? "Never"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+      <DeveloperSettingsClient
+        workspaceId={session.activeWorkspace.id}
+        initialTokens={tokens}
+        initialWebhooks={webhooks}
+        canManageDeveloper={canManageDeveloper}
+      />
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
@@ -93,7 +60,7 @@ export default async function DeveloperSettingsPage() {
         </div>
         <div className="min-w-0 rounded-[16px] border border-[#DFE6F0] bg-[#FFFFFF] p-5 sm:p-6 text-[13.5px] leading-[1.6] text-[#30415D] shadow-[0_1px_2px_rgba(23,36,58,0.04)]">
           <h3 className="text-[15px] font-semibold text-[#17243A] m-0">
-            Signed Outgoing Webhook Events
+            Webhook Signature Verification
           </h3>
           <p className="mt-2 m-0 break-words">
             Supported events:{" "}

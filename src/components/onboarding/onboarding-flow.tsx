@@ -276,7 +276,7 @@ export function OnboardingFlow({
           { label: governance.workspace.name, href: "/dashboard" },
           { label: "Guided Setup" },
         ]}
-        title="Signal Atlas Guided Setup"
+        title="Guided Setup"
         description="Structure your workspace, define your first logical digital product, and map Production, Staging, and Development environments before connecting read-only telemetry."
         badges={
           <Badge tone={isCompleted ? "success" : "signal"}>

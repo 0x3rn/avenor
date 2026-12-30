@@ -606,20 +606,130 @@ export async function verifyEmailToken(
   return true;
 }
 
-export async function createPasswordResetRequest(email: string): Promise<{ requested: boolean }> {
+export async function createPasswordResetRequest(
+  email: string,
+): Promise<{ requested: true; resetToken: string | null }> {
   const normalizedEmail = email.trim().toLowerCase();
   const userRes = await dbQuery<{ id: string }>(`SELECT id FROM users WHERE email = $1 LIMIT 1`, [
     normalizedEmail,
   ]);
 
+  let resetToken: string | null = null;
   if (userRes.rows.length > 0) {
-    const rawToken = `rst_${crypto.randomBytes(20).toString("hex")}`;
+    resetToken = `rst_${crypto.randomBytes(20).toString("hex")}`;
     await dbQuery(
       `INSERT INTO verifications (id, identifier, value_hash, purpose, expires_at)
        VALUES ($1, $2, $3, 'PASSWORD_RESET', now() + interval '1 hour')`,
-      [generateId("ver"), normalizedEmail, hashSessionToken(rawToken)],
+      [generateId("ver"), normalizedEmail, hashSessionToken(resetToken)],
     );
   }
 
-  return { requested: true };
+  return { requested: true, resetToken };
+}
+
+const completePasswordResetSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+  token: z.string().trim().min(10, "Reset link token is invalid."),
+  newPassword: z
+    .string()
+    .min(8, "New password must be at least 8 characters long.")
+    .max(128, "Password cannot exceed 128 characters."),
+});
+
+export async function completePasswordReset(
+  rawInput: { email: string; token: string; newPassword: string },
+  options?: { connectionString?: string },
+): Promise<{ reset: true }> {
+  const input = parseZodOrThrow(completePasswordResetSchema, rawInput);
+  const valueHash = hashSessionToken(input.token);
+
+  await withTransaction(
+    async (client) => {
+      const consumed = await dbQuery<{ id: string }>(
+        `UPDATE verifications
+         SET consumed_at = now()
+         WHERE identifier = $1
+           AND value_hash = $2
+           AND purpose = 'PASSWORD_RESET'
+           AND consumed_at IS NULL
+           AND expires_at > now()
+         RETURNING id`,
+        [input.email, valueHash],
+        client,
+      );
+
+      if (consumed.rows.length === 0) {
+        throw new AppError({
+          code: ERROR_CODES.VALIDATION_ERROR,
+          message: "Reset link is invalid or has expired.",
+        });
+      }
+
+      const userRes = await dbQuery<{ id: string; active_workspace_id: string | null }>(
+        `SELECT id, active_workspace_id FROM users WHERE email = $1 LIMIT 1`,
+        [input.email],
+        client,
+      );
+      const user = userRes.rows[0];
+      if (!user) {
+        throw new AppError({
+          code: ERROR_CODES.VALIDATION_ERROR,
+          message: "Reset link is invalid or has expired.",
+        });
+      }
+
+      const passwordHash = hashPassword(input.newPassword);
+      const updatedAccount = await dbQuery<{ id: string }>(
+        `UPDATE accounts
+         SET password_hash = $1, updated_at = now()
+         WHERE user_id = $2 AND provider_id = 'credential'
+         RETURNING id`,
+        [passwordHash, user.id],
+        client,
+      );
+
+      if (updatedAccount.rows.length === 0) {
+        await dbQuery(
+          `INSERT INTO accounts (id, user_id, account_id, provider_id, password_hash)
+           VALUES ($1, $2, $3, 'credential', $4)`,
+          [generateId("acc"), user.id, input.email, passwordHash],
+          client,
+        );
+      }
+
+      await dbQuery(
+        `UPDATE sessions
+         SET revoked_at = now(), updated_at = now()
+         WHERE user_id = $1 AND revoked_at IS NULL`,
+        [user.id],
+        client,
+      );
+
+      if (user.active_workspace_id) {
+        const wsRes = await dbQuery<{ organization_id: string }>(
+          `SELECT organization_id FROM workspaces WHERE id = $1 LIMIT 1`,
+          [user.active_workspace_id],
+          client,
+        );
+        const orgId = wsRes.rows[0]?.organization_id;
+        if (orgId) {
+          await writeAuditLog(
+            {
+              organizationId: orgId,
+              workspaceId: user.active_workspace_id,
+              actorUserId: user.id,
+              action: "auth.password.reset_completed",
+              entityType: "User",
+              entityId: user.id,
+              summary: `User ${input.email} completed a password reset and revoked all older sessions.`,
+            },
+            client,
+          );
+        }
+      }
+    },
+    { connectionString: options?.connectionString },
+  );
+
+  return { reset: true };
 }

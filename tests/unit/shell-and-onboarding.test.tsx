@@ -123,7 +123,7 @@ describe("THE-116: Responsive Application Shell, Onboarding Flow, and Projects D
       />,
     );
 
-    expect(screen.getByRole("heading", { name: /Signal Atlas Guided Setup/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^Guided Setup$/i })).toBeInTheDocument();
 
     const nameInput = screen.getByTestId("onboarding-project-name-input");
     fireEvent.change(nameInput, { target: { value: "Analytics Cloud Suite" } });

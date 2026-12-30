@@ -1,5 +1,6 @@
 import {
   authenticateUser,
+  completePasswordReset,
   createPasswordResetRequest,
   registerUserWithDefaultOwnership,
   resolveSessionByToken,
@@ -11,6 +12,7 @@ import {
 import { AppError, ERROR_CODES, toAppError } from "@avenor/types";
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
+import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/alerts/email-transport";
 import { attachSessionCookie, clearSessionCookie } from "@/lib/auth-server";
 import { assertPrivateSignupAllowed } from "@/lib/onboarding/private-access";
 
@@ -50,14 +52,32 @@ export async function POST(request: NextRequest, context: { params: Promise<{ al
       const body = await request.json();
       await assertPrivateSignupAllowed(String(body?.email ?? ""));
       const result = await registerUserWithDefaultOwnership(body, { ipAddress, userAgent });
-      const response = NextResponse.json(
-        {
-          authenticated: true,
-          session: result.context,
+      try {
+        const mailResult = await sendVerificationEmail({
+          toEmail: result.context.user.email,
+          name: result.context.user.name,
           verificationToken: result.verificationToken,
-        },
-        { status: 201 },
-      );
+        });
+        if (mailResult.status === "FAILED") {
+          console.warn("[auth] verification email dispatch failed", {
+            userId: result.context.user.id,
+            error: mailResult.errorSummary,
+          });
+        }
+      } catch (mailError) {
+        console.warn("[auth] verification email threw unexpected error", {
+          userId: result.context.user.id,
+          error: mailError instanceof Error ? mailError.message : String(mailError),
+        });
+      }
+      const responseBody: Record<string, unknown> = {
+        authenticated: true,
+        session: result.context,
+      };
+      if (process.env.NODE_ENV !== "production") {
+        responseBody.verificationToken = result.verificationToken;
+      }
+      const response = NextResponse.json(responseBody, { status: 201 });
       attachSessionCookie(response, result.rawSessionToken);
       return response;
     }
@@ -132,8 +152,47 @@ export async function POST(request: NextRequest, context: { params: Promise<{ al
           message: "Email address is required.",
         });
       }
-      await createPasswordResetRequest(body.email);
+      const resetReq = await createPasswordResetRequest(body.email);
+      if (resetReq.resetToken) {
+        try {
+          const mailResult = await sendPasswordResetEmail({
+            toEmail: body.email.trim().toLowerCase(),
+            resetToken: resetReq.resetToken,
+          });
+          if (mailResult.status === "FAILED") {
+            console.warn("[auth] password reset email dispatch failed", {
+              error: mailResult.errorSummary,
+            });
+          }
+        } catch (mailError) {
+          console.warn("[auth] password reset email threw unexpected error", {
+            error: mailError instanceof Error ? mailError.message : String(mailError),
+          });
+        }
+      }
       return NextResponse.json({ ok: true, requested: true }, { status: 200 });
+    }
+
+    if (action === "reset-password") {
+      const body = (await request.json()) as {
+        email?: string;
+        token?: string;
+        newPassword?: string;
+      };
+      if (!body.email || !body.token || !body.newPassword) {
+        throw new AppError({
+          code: ERROR_CODES.VALIDATION_ERROR,
+          message: "Email, reset code, and new password are required.",
+        });
+      }
+      await completePasswordReset({
+        email: body.email,
+        token: body.token,
+        newPassword: body.newPassword,
+      });
+      const response = NextResponse.json({ ok: true, reset: true }, { status: 200 });
+      clearSessionCookie(response);
+      return response;
     }
 
     return NextResponse.json(

@@ -171,7 +171,7 @@ function buildSandboxRealtimeBundle(
         eventCount: Math.round(sumEvents * 0.25),
       },
       {
-        dimensionValues: { unifiedScreenName: "Signal Atlas Docs", platform: "web" },
+        dimensionValues: { unifiedScreenName: "Avenor Docs", platform: "web" },
         activeUsers: Math.round(activeUsersLast30m * 0.24),
         screenPageViews: Math.round(sumViews * 0.29),
         eventCount: Math.round(sumEvents * 0.27),

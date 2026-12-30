@@ -108,40 +108,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Auto-hiding scrollbars: hidden when idle, visible only while actively scrolling */
+/* Hide native persistent scrollbars (floating overlay thumb rendered while scrolling) */
 html,
 body,
 * {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-html[data-scrolling="true"],
-html[data-scrolling="true"] body,
-[data-scrolling="true"] {
-  scrollbar-color: rgba(71, 85, 105, 0.45) transparent;
-}
-
-@supports not (scrollbar-color: auto) {
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: transparent;
-    border-radius: 9999px;
-  }
-
-  html[data-scrolling="true"]::-webkit-scrollbar-thumb,
-  html[data-scrolling="true"] body::-webkit-scrollbar-thumb,
-  [data-scrolling="true"]::-webkit-scrollbar-thumb {
-    background-color: rgba(71, 85, 105, 0.45);
-  }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

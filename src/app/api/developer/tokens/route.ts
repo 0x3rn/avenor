@@ -4,6 +4,7 @@ import { getServerSession } from "@/lib/auth-server";
 import {
   createOutgoingWebhookSubscription,
   createWorkspaceApiToken,
+  listOutgoingWebhookSubscriptions,
   listWorkspaceApiTokens,
   revokeWorkspaceApiToken,
 } from "@/lib/public-api/tokens";
@@ -12,11 +13,12 @@ export async function GET(request: Request) {
   try {
     const session = await getServerSession();
     const url = new URL(request.url);
-    const tokens = await listWorkspaceApiTokens(
-      session,
-      url.searchParams.get("workspaceId") ?? undefined,
-    );
-    return NextResponse.json({ tokens }, { status: 200 });
+    const workspaceId = url.searchParams.get("workspaceId") ?? undefined;
+    const [tokens, webhooks] = await Promise.all([
+      listWorkspaceApiTokens(session, workspaceId),
+      listOutgoingWebhookSubscriptions(session, workspaceId),
+    ]);
+    return NextResponse.json({ tokens, webhooks }, { status: 200 });
   } catch (error) {
     const appError = toAppError(error);
     return NextResponse.json(appError.toPublicJson(), { status: appError.statusCode });

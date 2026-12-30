@@ -151,7 +151,7 @@ export function CreateProjectForm({
           <FormField
             id="project-domain"
             label="Primary production domain (optional)"
-            hint="Used to display canonical URL context across Signal Atlas views."
+            hint="Used to display URL context across Avenor views."
           >
             <TextInput
               id="project-domain"

@@ -42,7 +42,7 @@ export function PublicSiteHeader() {
       <div className="max-w-[1280px] mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" className="no-underline inline-flex items-center min-h-[44px]">
-            <SignalAtlasLogo showWordmark showTag />
+            <SignalAtlasLogo showWordmark />
           </Link>
         </div>
 
@@ -178,7 +178,7 @@ export function PublicSiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="no-underline inline-flex items-center">
-              <SignalAtlasLogo showWordmark showTag />
+              <SignalAtlasLogo showWordmark />
             </Link>
             <p className="text-[15px] leading-[1.65] text-[#30415D] max-w-sm m-0">
               A read-only dashboard for traffic, search clicks, cloud costs, databases, deploys, and

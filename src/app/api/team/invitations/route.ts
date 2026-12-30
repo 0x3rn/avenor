@@ -1,5 +1,6 @@
 import { toAppError } from "@avenor/types";
 import { NextResponse } from "next/server";
+import { sendTeamInvitationEmail } from "@/lib/alerts/email-transport";
 import { getServerSession } from "@/lib/auth-server";
 import {
   acceptWorkspaceInvitation,
@@ -35,6 +36,25 @@ export async function POST(request: Request) {
       session,
       body as Parameters<typeof createWorkspaceInvitation>[1],
     );
+    if (session) {
+      try {
+        const wsName =
+          session.workspaces.find((w) => w.id === created.invitation.workspaceId)?.name ??
+          session.activeWorkspace.name;
+        await sendTeamInvitationEmail({
+          toEmail: created.invitation.invitedEmail,
+          workspaceName: wsName,
+          role: created.invitation.role,
+          inviteToken: created.rawInviteToken,
+          invitedByName: session.user.name,
+        });
+      } catch (mailError) {
+        console.warn("[team] invitation email dispatch failed", {
+          invitationId: created.invitation.id,
+          error: mailError instanceof Error ? mailError.message : String(mailError),
+        });
+      }
+    }
     return NextResponse.json(created, { status: 201 });
   } catch (error) {
     const appError = toAppError(error);

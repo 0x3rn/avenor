@@ -791,14 +791,14 @@ function buildSandboxGa4ReportBundle(options: {
     ],
     landingPages: [
       shareRow("/", 0.34, 0.67, 0.044, "Avenor — Product Intelligence Atlas"),
-      shareRow("/pricing", 0.19, 0.74, 0.072, "Pricing — Signal Atlas"),
+      shareRow("/pricing", 0.19, 0.74, 0.072, "Pricing — Avenor"),
       shareRow("/docs/ga4-read-only-setup", 0.16, 0.78, 0.028, "GA4 Read-Only Setup Guide"),
       shareRow("/integrations", 0.12, 0.64, 0.035, "Read-Only Connector Catalog"),
       shareRow("/changelog", 0.08, 0.58, 0.015, "Release Changelog"),
     ],
     topPages: [
       shareRow("/", 0.28, 0.67, 0.044, "Avenor — Product Intelligence Atlas"),
-      shareRow("/pricing", 0.18, 0.74, 0.072, "Pricing — Signal Atlas"),
+      shareRow("/pricing", 0.18, 0.74, 0.072, "Pricing — Avenor"),
       shareRow("/docs/ga4-read-only-setup", 0.15, 0.78, 0.028, "GA4 Read-Only Setup Guide"),
       shareRow("/signup", 0.11, 0.81, 0.115, "Start Read-Only Workspace"),
       shareRow("/integrations", 0.1, 0.64, 0.035, "Read-Only Connector Catalog"),

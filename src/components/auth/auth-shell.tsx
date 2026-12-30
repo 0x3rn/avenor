@@ -12,7 +12,12 @@ import {
 import Link from "next/link";
 import type * as React from "react";
 
-export type AuthShellVariant = "login" | "signup" | "forgot-password" | "verify-email";
+export type AuthShellVariant =
+  | "login"
+  | "signup"
+  | "forgot-password"
+  | "reset-password"
+  | "verify-email";
 
 export function AuthShell({
   eyebrow = "Workspace access",
@@ -90,7 +95,9 @@ export function AuthShell({
         <div className="my-auto py-8 max-w-[500px]">
           {variant === "login" ? <LoginShowcasePanel /> : null}
           {variant === "signup" ? <SignupShowcasePanel /> : null}
-          {variant === "forgot-password" ? <ForgotPasswordShowcasePanel /> : null}
+          {variant === "forgot-password" || variant === "reset-password" ? (
+            <ForgotPasswordShowcasePanel />
+          ) : null}
           {variant === "verify-email" ? <VerifyEmailShowcasePanel /> : null}
         </div>
 

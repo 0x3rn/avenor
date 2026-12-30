@@ -1056,7 +1056,7 @@ export async function completeUserOnboarding(
           action: "onboarding.completed",
           entityType: "User",
           entityId: access.session.user.id,
-          summary: `Completed guided Signal Atlas onboarding in workspace "${access.session.activeWorkspace.name}".`,
+          summary: `Completed guided setup in workspace "${access.session.activeWorkspace.name}".`,
         },
         client,
       );

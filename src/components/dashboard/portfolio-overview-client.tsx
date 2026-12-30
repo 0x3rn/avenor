@@ -149,7 +149,7 @@ export function PortfolioOverviewClient({
           { label: governance.organization.name },
           { label: governance.workspace.name },
         ]}
-        title="Portfolio Signal Atlas"
+        title="Portfolio Overview"
         description="Unified product-centered overview of the logical websites and applications in this workspace, their environment tiers, and read-only telemetry readiness."
         badges={
           <div className="flex flex-wrap items-center gap-2">

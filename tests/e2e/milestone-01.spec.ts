@@ -63,7 +63,7 @@ test.describe("Milestone 01 — Signal Atlas E2E Journey & Multi-Viewport Verifi
 
     // 5. Guided Onboarding (/onboarding)
     await expect(page).toHaveURL(/\/onboarding$/);
-    await expect(page.getByRole("heading", { name: /Signal Atlas Guided Setup/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Guided Setup$/i })).toBeVisible();
 
     // Create first logical project in Onboarding Step 02 (with PRODUCTION + STAGING, leaving DEVELOPMENT for project detail)
     await page.getByTestId("onboarding-project-name-input").fill("Avenor Web App");
@@ -82,7 +82,7 @@ test.describe("Milestone 01 — Signal Atlas E2E Journey & Multi-Viewport Verifi
     await expect(page).toHaveURL(/\/dashboard$/);
 
     // 6. Portfolio Overview (/dashboard) — Real DB counts + Honest Unconnected States (never fake 0)
-    await expect(page.getByRole("heading", { name: /Portfolio Signal Atlas/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Portfolio Overview$/i })).toBeVisible();
     await expect(page.getByTestId("dashboard-projects-list")).toContainText("Avenor Web App");
     await expect(page.getByTestId("metric-card-non-numeric-state").first()).toContainText(
       "Not connected",

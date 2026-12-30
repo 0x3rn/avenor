@@ -99,7 +99,8 @@ function buildAllowedNumericSet(evidence: readonly InsightEvidenceItem[]): numbe
 function extractNumbersFromText(text: string): number[] {
   // Ignore ISO dates (YYYY-MM-DD) and alphanumeric identifiers like GA4, v2, 5xx
   const withoutDates = text.replace(/\b20\d{2}-\d{2}-\d{2}\b/g, " ");
-  const matches = withoutDates.match(/(?<![A-Za-z])(?:-?\d+(?:,\d{3})*(?:\.\d+)?)(?![A-Za-z])/g) ?? [];
+  const matches =
+    withoutDates.match(/(?<![A-Za-z])(?:-?\d+(?:,\d{3})*(?:\.\d+)?)(?![A-Za-z])/g) ?? [];
   return matches
     .map((m) => Math.abs(Number(m.replace(/,/g, ""))))
     .filter((n) => Number.isFinite(n));
@@ -245,6 +246,78 @@ export type OptionalAiNarrativeGenerator = (
   sanitizedEvidence: readonly InsightEvidenceItem[],
 ) => Promise<{ model: string; candidate: unknown }>;
 
+/**
+ * Creates a live OpenAI-compatible HTTP narrative generator when `AI_GATEWAY_API_KEY` or
+ * `OPENAI_API_KEY` is configured. Returns `undefined` when neither key is set so callers
+ * stay strictly on verified deterministic summaries with zero external calls.
+ */
+export function createDefaultAiNarrativeGenerator(options?: {
+  rawEnv?: Record<string, string | undefined>;
+  fetchFn?: typeof fetch;
+}): OptionalAiNarrativeGenerator | undefined {
+  const rawEnv = options?.rawEnv ?? process.env;
+  const gatewayKey = (rawEnv.AI_GATEWAY_API_KEY ?? "").trim();
+  const openaiKey = (rawEnv.OPENAI_API_KEY ?? "").trim();
+  if (!gatewayKey && !openaiKey) {
+    return undefined;
+  }
+
+  const endpoint = gatewayKey
+    ? "https://ai-gateway.vercel.sh/v1/chat/completions"
+    : "https://api.openai.com/v1/chat/completions";
+  const apiKey = gatewayKey || openaiKey;
+  const defaultModel = gatewayKey ? "openai/gpt-4o-mini" : "gpt-4o-mini";
+  const model = (rawEnv.AI_SUMMARY_MODEL ?? "").trim() || defaultModel;
+  const fetchFn = options?.fetchFn ?? globalThis.fetch;
+
+  return async (sanitizedEvidence) => {
+    const systemPrompt = [
+      "You are Avenor's strictly read-only executive summary assistant.",
+      "Cite ONLY numbers directly present in or mathematically derived from the supplied evidence array (currentValue, priorValue, absolute delta, or percentage delta).",
+      "NEVER invent numbers, claim causation, or claim you performed actions on external tools.",
+      "Respond strictly as JSON matching: { headline: string, summary: string, evidenceIds: string[], caveats: string[], suggestedChecks: string[] }.",
+    ].join(" ");
+
+    const response = await fetchFn(endpoint, {
+      method: "POST",
+      signal: AbortSignal.timeout(12_000),
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.1,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: systemPrompt },
+          {
+            role: "user",
+            content: JSON.stringify({ evidence: sanitizedEvidence }),
+          },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`AI summary provider returned HTTP ${response.status}`);
+    }
+
+    const payload = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string | null } }>;
+    };
+    const rawText = payload.choices?.[0]?.message?.content;
+    if (!rawText) {
+      throw new Error("AI summary provider returned an empty response.");
+    }
+
+    return {
+      model,
+      candidate: JSON.parse(rawText) as unknown,
+    };
+  };
+}
+
 export async function generateAndPersistInsightSummary(
   session: AuthenticatedSessionContext | null,
   options: {
@@ -285,12 +358,14 @@ export async function generateAndPersistInsightSummary(
   let fallbackReason: string | null = null;
 
   if (options.preferAi) {
-    if (!options.aiGenerator) {
+    const generator =
+      options.aiGenerator !== undefined ? options.aiGenerator : createDefaultAiNarrativeGenerator();
+    if (!generator) {
       fallbackReason =
         "AI narrative provider is not configured (OPENAI_API_KEY / AI_GATEWAY_API_KEY absent); rendered deterministic verified summary.";
     } else {
       try {
-        const generated = await options.aiGenerator(sanitizedEvidence);
+        const generated = await generator(sanitizedEvidence);
         const verification = validateGuardedAiNarrativeOutput(
           generated.candidate,
           sanitizedEvidence,

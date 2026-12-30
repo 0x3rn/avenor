@@ -6,7 +6,6 @@ import { cn } from "./utils";
 export function SignalAtlasLogo({
   className,
   showWordmark = true,
-  showTag = false,
   tone = "light",
 }: {
   className?: string;
@@ -53,21 +52,11 @@ export function SignalAtlasLogo({
           Avenor
         </span>
       ) : null}
-      {showTag ? (
-        <span
-          className={cn(
-            "text-[11px] font-mono font-medium uppercase tracking-wider px-2 py-0.5 rounded border",
-            tone === "dark"
-              ? "bg-[#19243B] text-[#B8C5DC] border-[#263554]"
-              : "bg-[#F0F4FA] text-[#30415D] border-[#DFE6F0]",
-          )}
-        >
-          SIGNAL ATLAS
-        </span>
-      ) : null}
     </span>
   );
 }
+
+export const AvenorLogo = SignalAtlasLogo;
 
 export interface BreadcrumbItem {
   label: string;

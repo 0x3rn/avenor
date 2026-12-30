@@ -1,6 +1,8 @@
+import { roleHasPermission } from "@avenor/types";
 import { Badge, Card, PageHeader, WarningBanner } from "@avenor/ui";
 import Link from "next/link";
 import * as React from "react";
+import { BillingConsoleClient } from "@/components/billing/billing-console-client";
 import {
   getWorkspaceEffectiveEntitlements,
   listWorkspaceSubscriptionInvoices,
@@ -82,6 +84,12 @@ async function WorkspaceBillingPageContent() {
           </div>
         </div>
       </Card>
+
+      <BillingConsoleClient
+        workspaceId={governance.workspace.id}
+        initialEntitlements={entitlements}
+        canManageBilling={roleHasPermission(governance.workspace.role, "workspace:update")}
+      />
 
       <Card className="p-5 sm:p-6 space-y-3">
         <h2 className="text-[16px] font-semibold text-[#17243A]">

@@ -490,6 +490,46 @@ export async function queryPublicProjectIncidents(
   };
 }
 
+export async function listOutgoingWebhookSubscriptions(
+  session: AuthenticatedSessionContext | null,
+  workspaceId?: string,
+): Promise<OutgoingWebhookSubscriptionRecord[]> {
+  const targetWs = workspaceId ?? session?.activeWorkspace.id ?? "";
+  await authorizeWorkspaceAccess({
+    session,
+    workspaceId: targetWs,
+    requiredPermission: "project:read",
+  });
+
+  const res = await dbQuery<Record<string, unknown>>(
+    `SELECT id, workspace_id, name, target_url, subscribed_events, enabled,
+            last_delivered_at, last_status_code, created_at
+     FROM outgoing_webhook_subscriptions
+     WHERE workspace_id = $1
+     ORDER BY created_at DESC`,
+    [targetWs],
+  );
+
+  return res.rows.map((row) => ({
+    id: String(row.id),
+    workspaceId: String(row.workspace_id),
+    name: String(row.name),
+    targetUrl: String(row.target_url),
+    subscribedEvents: Array.isArray(row.subscribed_events)
+      ? (row.subscribed_events.map(String) as OutgoingWebhookEvent[])
+      : [],
+    enabled: Boolean(row.enabled),
+    lastDeliveredAtIso: row.last_delivered_at
+      ? new Date(String(row.last_delivered_at)).toISOString()
+      : null,
+    lastStatusCode:
+      row.last_status_code !== null && row.last_status_code !== undefined
+        ? Number(row.last_status_code)
+        : null,
+    createdAtIso: new Date(String(row.created_at)).toISOString(),
+  }));
+}
+
 export async function createOutgoingWebhookSubscription(
   session: AuthenticatedSessionContext | null,
   rawInput: z.input<typeof createWebhookSubSchema>,

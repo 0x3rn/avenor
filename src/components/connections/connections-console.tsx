@@ -19,7 +19,6 @@ import {
   ReadOnlyGuaranteeCallout,
   SectionHeader,
 } from "@avenor/ui";
-import { BigQueryExportOnboardingCard } from "@/components/connections/bigquery-export-onboarding-card";
 import {
   Activity,
   ArrowRight,
@@ -36,6 +35,7 @@ import {
   X,
 } from "lucide-react";
 import * as React from "react";
+import { BigQueryExportOnboardingCard } from "@/components/connections/bigquery-export-onboarding-card";
 import type {
   ConnectedResourceRecord,
   ResourceMappingRecord,
@@ -1503,8 +1503,8 @@ export function ConnectionsConsole({
               No provider connections configured in {workspaceName} yet
             </p>
             <p className="mx-auto max-w-xl text-[13px] text-[#64748B]">
-              Select a provider from the Signal Atlas catalog below to launch the 7-step read-only
-              connection wizard, discover external resources, and map them to your logical products.
+              Select a provider from the catalog below to launch the 7-step read-only connection
+              wizard, discover external resources, and map them to your logical products.
             </p>
           </Card>
         ) : (
@@ -1901,7 +1901,7 @@ export function ConnectionsConsole({
       {/* Signal Atlas Provider Catalog */}
       <div className="space-y-4" data-testid="provider-catalog-section">
         <SectionHeader
-          title="Signal Atlas Read-Only Provider Catalog"
+          title="Read-Only Provider Catalog"
           description="Every adapter is governed by compile-time and runtime read-only contracts. Planned connectors are labeled transparently by target milestone."
         />
 

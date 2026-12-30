@@ -1,9 +1,34 @@
 "use client";
 
-import { Badge, Button, Card, EmptyState, PageHeader, Select, WarningBanner } from "@avenor/ui";
-import { Bell, CheckCircle2, Mail, RefreshCw, SlidersHorizontal } from "lucide-react";
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Select,
+  TextInput,
+  WarningBanner,
+} from "@avenor/ui";
+import {
+  Bell,
+  CalendarClock,
+  CheckCircle2,
+  Mail,
+  Play,
+  Plus,
+  RefreshCw,
+  SlidersHorizontal,
+  Webhook,
+} from "lucide-react";
 import * as React from "react";
 import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/alerts/constants";
+import type {
+  DigestCadence,
+  DigestScheduleRecord,
+  OutboundChannelType,
+} from "@/lib/alerts/digests";
 import type {
   AlertIncidentRecord,
   AlertRuleRecord,
@@ -12,6 +37,7 @@ import type {
   NotificationPreferenceRecord,
   QuietHoursPolicy,
 } from "@/lib/alerts/service";
+import { useTimezoneOptions } from "@/lib/timezones";
 
 const ALERT_CATEGORY_LABELS: Record<AlertCategory, string> = {
   PROVIDER_CONNECTION_FAILURE: "Connection failures",
@@ -21,32 +47,72 @@ const ALERT_CATEGORY_LABELS: Record<AlertCategory, string> = {
 };
 
 export interface AlertsInboxViewProps {
+  workspaceId: string;
   workspaceName: string;
   organizationName: string;
+  workspaceTimezone: string;
+  projects: Array<{ id: string; name: string }>;
+  canManageAlerts: boolean;
+  canManageChannels: boolean;
   initialRules: AlertRuleRecord[];
   initialIncidents: AlertIncidentRecord[];
   initialNotifications: InAppNotificationRecord[];
   initialDeliveries: NotificationDeliveryRecord[];
   initialPreferences: NotificationPreferenceRecord;
+  initialDigests: DigestScheduleRecord[];
 }
 
 export function AlertsInboxView({
+  workspaceId,
   workspaceName,
   organizationName,
+  workspaceTimezone,
+  projects,
+  canManageAlerts,
+  canManageChannels,
   initialRules,
   initialIncidents,
   initialNotifications,
   initialDeliveries,
   initialPreferences,
+  initialDigests,
 }: AlertsInboxViewProps) {
+  const [rules, setRules] = React.useState(initialRules);
   const [incidents, setIncidents] = React.useState(initialIncidents);
   const [notifications, setNotifications] = React.useState(initialNotifications);
   const [deliveries, setDeliveries] = React.useState(initialDeliveries);
   const [prefs, setPrefs] = React.useState(initialPreferences);
+  const [digests, setDigests] = React.useState(initialDigests);
   const [evaluating, setEvaluating] = React.useState(false);
   const [savingPrefs, setSavingPrefs] = React.useState(false);
   const [feedback, setFeedback] = React.useState<string | null>(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  // Custom Alert Rule form state
+  const [ruleName, setRuleName] = React.useState("");
+  const [ruleCategory, setRuleCategory] = React.useState<AlertCategory>("KPI_THRESHOLD");
+  const [ruleMetricKey, setRuleMetricKey] = React.useState("sessions");
+  const [ruleOperator, setRuleOperator] = React.useState<"GT" | "GTE" | "LT" | "LTE">("GT");
+  const [ruleThreshold, setRuleThreshold] = React.useState("100");
+  const [ruleSeverity, setRuleSeverity] = React.useState<"INFO" | "WARNING" | "CRITICAL">(
+    "WARNING",
+  );
+  const [ruleProjectId, setRuleProjectId] = React.useState("");
+  const [creatingRule, setCreatingRule] = React.useState(false);
+
+  // Digest schedule form state
+  const [digestName, setDigestName] = React.useState("");
+  const [digestCadence, setDigestCadence] = React.useState<DigestCadence>("WEEKLY");
+  const [digestTimezone, setDigestTimezone] = React.useState(workspaceTimezone || "UTC");
+  const timezoneOptions = useTimezoneOptions(digestTimezone);
+  const [creatingDigest, setCreatingDigest] = React.useState(false);
+  const [runningDigestId, setRunningDigestId] = React.useState<string | null>(null);
+
+  // Outbound channel form state
+  const [channelType, setChannelType] = React.useState<OutboundChannelType>("SLACK");
+  const [channelName, setChannelName] = React.useState("");
+  const [channelUrl, setChannelUrl] = React.useState("");
+  const [creatingChannel, setCreatingChannel] = React.useState(false);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
@@ -139,6 +205,156 @@ export function AlertsInboxView({
     });
   }
 
+  async function handleCreateRule(event: React.FormEvent) {
+    event.preventDefault();
+    setFeedback(null);
+    setErrorMessage(null);
+    if (ruleName.trim().length < 2) {
+      setErrorMessage("Enter a rule name (at least 2 characters).");
+      return;
+    }
+    setCreatingRule(true);
+    try {
+      const res = await fetch("/api/alerts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          workspaceId,
+          projectId: ruleProjectId || null,
+          name: ruleName.trim(),
+          category: ruleCategory,
+          metricKey: ruleMetricKey.trim() || null,
+          operator: ruleOperator,
+          thresholdValue: Number(ruleThreshold),
+          severity: ruleSeverity,
+        }),
+      });
+      const data = (await res.json()) as {
+        rule?: AlertRuleRecord;
+        error?: { message?: string };
+      };
+      if (!res.ok || !data.rule) {
+        throw new Error(data.error?.message ?? "Could not create alert rule.");
+      }
+      const createdRule = data.rule;
+      setRules((prev) => [createdRule, ...prev]);
+      setRuleName("");
+      setFeedback(`Alert rule "${createdRule.name}" created.`);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to create alert rule.");
+    } finally {
+      setCreatingRule(false);
+    }
+  }
+
+  async function handleCreateDigest(event: React.FormEvent) {
+    event.preventDefault();
+    setFeedback(null);
+    setErrorMessage(null);
+    if (digestName.trim().length < 2) {
+      setErrorMessage("Enter a digest name (at least 2 characters).");
+      return;
+    }
+    setCreatingDigest(true);
+    try {
+      const res = await fetch("/api/digests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          workspaceId,
+          name: digestName.trim(),
+          cadence: digestCadence,
+          timezone: digestTimezone,
+          channels: ["IN_APP", "EMAIL"],
+        }),
+      });
+      const data = (await res.json()) as {
+        schedule?: DigestScheduleRecord;
+        error?: { message?: string };
+      };
+      if (!res.ok || !data.schedule) {
+        throw new Error(data.error?.message ?? "Could not create digest schedule.");
+      }
+      const createdSchedule = data.schedule;
+      setDigests((prev) => [createdSchedule, ...prev]);
+      setDigestName("");
+      setFeedback(`Digest schedule "${createdSchedule.name}" created.`);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to create digest schedule.");
+    } finally {
+      setCreatingDigest(false);
+    }
+  }
+
+  async function handleRunDigest(scheduleId: string) {
+    setRunningDigestId(scheduleId);
+    setFeedback(null);
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/digests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "run", scheduleId }),
+      });
+      const data = (await res.json()) as {
+        deduplicated?: boolean;
+        authorizedRecipientCount?: number;
+        window?: { windowKey?: string };
+        error?: { message?: string };
+      };
+      if (!res.ok) {
+        throw new Error(data.error?.message ?? "Could not run digest.");
+      }
+      setFeedback(
+        data.deduplicated
+          ? `Digest already ran for window ${data.window?.windowKey ?? "current"}.`
+          : `Digest generated for ${data.authorizedRecipientCount ?? 0} authorized member(s).`,
+      );
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to run digest.");
+    } finally {
+      setRunningDigestId(null);
+    }
+  }
+
+  async function handleRegisterChannel(event: React.FormEvent) {
+    event.preventDefault();
+    setFeedback(null);
+    setErrorMessage(null);
+    if (!channelUrl.trim().startsWith("https://")) {
+      setErrorMessage("Channel URLs must use HTTPS.");
+      return;
+    }
+    setCreatingChannel(true);
+    try {
+      const res = await fetch("/api/digests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "register_channel",
+          workspaceId,
+          channelType,
+          name: channelName.trim(),
+          targetUrl: channelUrl.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        channel?: { name?: string };
+        error?: { message?: string };
+      };
+      if (!res.ok) {
+        throw new Error(data.error?.message ?? "Could not register outbound channel.");
+      }
+      setChannelName("");
+      setChannelUrl("");
+      setFeedback(`Registered outbound ${channelType} channel "${data.channel?.name ?? ""}".`);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to register channel.");
+    } finally {
+      setCreatingChannel(false);
+    }
+  }
+
   return (
     <div className="space-y-6" data-testid="alerts-inbox-view">
       <PageHeader
@@ -152,7 +368,7 @@ export function AlertsInboxView({
         badges={
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={unreadCount > 0 ? "warning" : "success"}>{unreadCount} Unread</Badge>
-            <Badge tone="neutral">{initialRules.length} Custom Rules</Badge>
+            <Badge tone="neutral">{rules.length} Custom Rules</Badge>
           </div>
         }
         actions={
@@ -334,6 +550,292 @@ export function AlertsInboxView({
               Save Preferences
             </Button>
           </form>
+        </Card>
+      </div>
+
+      {/* Custom Alert Rules */}
+      <Card className="p-5 sm:p-6 space-y-5" data-testid="custom-alert-rules-card">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Plus className="h-4 w-4 text-[#5157D9]" aria-hidden="true" />
+            <h2 className="text-[16px] font-semibold text-[#17243A] m-0">
+              Custom Alert Rules ({rules.length})
+            </h2>
+          </div>
+        </div>
+
+        {canManageAlerts ? (
+          <form
+            onSubmit={handleCreateRule}
+            className="rounded-[12px] border border-[#DFE6F0] bg-[#F7F9FC] p-4 space-y-4"
+            data-testid="create-alert-rule-form"
+          >
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <FormField id="rule-name" label="Rule name" required>
+                <TextInput
+                  id="rule-name"
+                  value={ruleName}
+                  onChange={(e) => setRuleName(e.target.value)}
+                  placeholder="Daily cloud spend spike"
+                  required
+                />
+              </FormField>
+              <FormField id="rule-category" label="Category">
+                <Select
+                  id="rule-category"
+                  value={ruleCategory}
+                  onChange={(e) => setRuleCategory(e.target.value as AlertCategory)}
+                >
+                  {ALERT_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {ALERT_CATEGORY_LABELS[cat]}
+                    </option>
+                  ))}
+                </Select>
+              </FormField>
+              <FormField id="rule-project" label="Project (optional)">
+                <Select
+                  id="rule-project"
+                  value={ruleProjectId}
+                  onChange={(e) => setRuleProjectId(e.target.value)}
+                >
+                  <option value="">All workspace projects</option>
+                  {projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </Select>
+              </FormField>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              <FormField id="rule-metric-key" label="Metric key">
+                <TextInput
+                  id="rule-metric-key"
+                  value={ruleMetricKey}
+                  onChange={(e) => setRuleMetricKey(e.target.value)}
+                  placeholder="sessions"
+                />
+              </FormField>
+              <FormField id="rule-operator" label="Condition">
+                <Select
+                  id="rule-operator"
+                  value={ruleOperator}
+                  onChange={(e) => setRuleOperator(e.target.value as "GT" | "GTE" | "LT" | "LTE")}
+                >
+                  <option value="GT">Greater than (&gt;)</option>
+                  <option value="GTE">At least (&gt;=)</option>
+                  <option value="LT">Less than (&lt;)</option>
+                  <option value="LTE">At most (&lt;=)</option>
+                </Select>
+              </FormField>
+              <FormField id="rule-threshold" label="Threshold">
+                <TextInput
+                  id="rule-threshold"
+                  type="number"
+                  step="any"
+                  value={ruleThreshold}
+                  onChange={(e) => setRuleThreshold(e.target.value)}
+                />
+              </FormField>
+              <FormField id="rule-severity" label="Severity">
+                <Select
+                  id="rule-severity"
+                  value={ruleSeverity}
+                  onChange={(e) =>
+                    setRuleSeverity(e.target.value as "INFO" | "WARNING" | "CRITICAL")
+                  }
+                >
+                  <option value="INFO">Info</option>
+                  <option value="WARNING">Warning</option>
+                  <option value="CRITICAL">Critical</option>
+                </Select>
+              </FormField>
+            </div>
+
+            <Button type="submit" variant="primary" loading={creatingRule}>
+              Create alert rule
+            </Button>
+          </form>
+        ) : null}
+
+        {rules.length === 0 ? (
+          <p className="text-[13.5px] text-[#64748B] m-0">No custom alert rules configured yet.</p>
+        ) : (
+          <div className="space-y-2">
+            {rules.map((rule) => (
+              <div
+                key={rule.id}
+                className="rounded-[10px] border border-[#DFE6F0] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[13px]"
+              >
+                <div className="space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge
+                      tone={
+                        rule.severity === "CRITICAL"
+                          ? "critical"
+                          : rule.severity === "WARNING"
+                            ? "warning"
+                            : "indigo"
+                      }
+                    >
+                      {rule.severity}
+                    </Badge>
+                    <span className="font-semibold text-[#17243A]">{rule.name}</span>
+                  </div>
+                  <p className="text-[12px] text-[#64748B] m-0">
+                    {ALERT_CATEGORY_LABELS[rule.category as AlertCategory] ?? rule.category}
+                    {rule.metricKey
+                      ? ` • ${rule.metricKey} ${rule.operator} ${rule.thresholdValue ?? ""}`
+                      : ""}
+                  </p>
+                </div>
+                <Badge tone={rule.isEnabled ? "success" : "neutral"}>
+                  {rule.isEnabled ? "Enabled" : "Paused"}
+                </Badge>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
+      {/* Scheduled Digests & Outbound Channels */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card className="p-5 sm:p-6 space-y-4" data-testid="digest-schedules-card">
+          <div className="flex items-center gap-2">
+            <CalendarClock className="h-4 w-4 text-[#5157D9]" aria-hidden="true" />
+            <h2 className="text-[16px] font-semibold text-[#17243A] m-0">
+              Scheduled Digests ({digests.length})
+            </h2>
+          </div>
+
+          {canManageAlerts ? (
+            <form onSubmit={handleCreateDigest} className="space-y-3">
+              <FormField id="digest-name" label="Digest name" required>
+                <TextInput
+                  id="digest-name"
+                  value={digestName}
+                  onChange={(e) => setDigestName(e.target.value)}
+                  placeholder="Monday executive summary"
+                  required
+                />
+              </FormField>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <FormField id="digest-cadence" label="Cadence">
+                  <Select
+                    id="digest-cadence"
+                    value={digestCadence}
+                    onChange={(e) => setDigestCadence(e.target.value as DigestCadence)}
+                  >
+                    <option value="DAILY">Daily</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="MONTHLY">Monthly</option>
+                  </Select>
+                </FormField>
+                <FormField id="digest-timezone" label="Timezone">
+                  <Select
+                    id="digest-timezone"
+                    value={digestTimezone}
+                    onChange={(e) => setDigestTimezone(e.target.value)}
+                  >
+                    {timezoneOptions.map((tz) => (
+                      <option key={tz.value} value={tz.value}>
+                        {tz.label}
+                      </option>
+                    ))}
+                  </Select>
+                </FormField>
+              </div>
+              <Button type="submit" variant="primary" loading={creatingDigest}>
+                Add digest schedule
+              </Button>
+            </form>
+          ) : null}
+
+          {digests.length === 0 ? (
+            <p className="text-[13.5px] text-[#64748B] m-0">No scheduled digests yet.</p>
+          ) : (
+            <div className="space-y-2 border-t border-[#DFE6F0] pt-3">
+              {digests.map((dg) => (
+                <div
+                  key={dg.id}
+                  className="rounded-[10px] border border-[#DFE6F0] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px]"
+                >
+                  <div>
+                    <p className="font-semibold text-[#17243A] m-0">{dg.name}</p>
+                    <p className="text-[12px] text-[#64748B] m-0">
+                      {dg.cadence} • {dg.timezone}
+                      {dg.lastRunWindowKey ? ` • Last: ${dg.lastRunWindowKey}` : ""}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    loading={runningDigestId === dg.id}
+                    leftIcon={<Play className="h-3.5 w-3.5" aria-hidden="true" />}
+                    onClick={() => void handleRunDigest(dg.id)}
+                  >
+                    Run now
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+
+        <Card className="p-5 sm:p-6 space-y-4" data-testid="outbound-channels-card">
+          <div className="flex items-center gap-2">
+            <Webhook className="h-4 w-4 text-[#5157D9]" aria-hidden="true" />
+            <h2 className="text-[16px] font-semibold text-[#17243A] m-0">Register Alert Channel</h2>
+          </div>
+          <p className="text-[13px] text-[#475569] m-0">
+            Connect an HTTPS Slack webhook, Telegram endpoint, or signed webhook receiver for
+            outbound alerts.
+          </p>
+
+          {canManageChannels ? (
+            <form onSubmit={handleRegisterChannel} className="space-y-3">
+              <FormField id="channel-type" label="Channel type">
+                <Select
+                  id="channel-type"
+                  value={channelType}
+                  onChange={(e) => setChannelType(e.target.value as OutboundChannelType)}
+                >
+                  <option value="SLACK">Slack webhook</option>
+                  <option value="TELEGRAM">Telegram webhook</option>
+                  <option value="SIGNED_WEBHOOK">Signed HTTPS webhook</option>
+                </Select>
+              </FormField>
+              <FormField id="channel-name" label="Channel name" required>
+                <TextInput
+                  id="channel-name"
+                  value={channelName}
+                  onChange={(e) => setChannelName(e.target.value)}
+                  placeholder="Product Alerts Slack"
+                  required
+                />
+              </FormField>
+              <FormField id="channel-url" label="HTTPS URL" required>
+                <TextInput
+                  id="channel-url"
+                  type="url"
+                  value={channelUrl}
+                  onChange={(e) => setChannelUrl(e.target.value)}
+                  placeholder="https://hooks.slack.com/services/..."
+                  required
+                />
+              </FormField>
+              <Button type="submit" variant="primary" loading={creatingChannel}>
+                Register channel
+              </Button>
+            </form>
+          ) : (
+            <p className="text-[13px] text-[#64748B] m-0">
+              Owner or Admin permission is required to register outbound alert channels.
+            </p>
+          )}
         </Card>
       </div>
 
