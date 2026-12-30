@@ -35,6 +35,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
+import { formatTimezoneWithOffset, useTimezoneOptions } from "@/lib/timezones";
 
 export interface AppShellProps {
   user: {
@@ -144,6 +145,7 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
   const [newWorkspaceTimezone, setNewWorkspaceTimezone] = React.useState(
     activeWorkspace.defaultTimezone || "UTC",
   );
+  const timezoneOptions = useTimezoneOptions(newWorkspaceTimezone);
   const [newWorkspaceCurrency, setNewWorkspaceCurrency] = React.useState(
     activeWorkspace.defaultCurrency || "USD",
   );
@@ -318,8 +320,12 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
           </div>
 
           <div className="flex items-center justify-between pt-0.5 text-[11px] text-[#64748B]">
-            <span className="tabular-nums">
-              {activeWorkspace.defaultTimezone} • {activeWorkspace.defaultCurrency}
+            <span
+              className="truncate tabular-nums"
+              title={formatTimezoneWithOffset(activeWorkspace.defaultTimezone)}
+            >
+              {formatTimezoneWithOffset(activeWorkspace.defaultTimezone)} •{" "}
+              {activeWorkspace.defaultCurrency}
             </span>
             {canCreateWorkspace ? (
               <button
@@ -593,12 +599,11 @@ export function AppShell({ user, activeWorkspace, workspaces, projects, children
                 value={newWorkspaceTimezone}
                 onChange={(event) => setNewWorkspaceTimezone(event.target.value)}
               >
-                <option value="UTC">UTC</option>
-                <option value="America/New_York">America/New_York</option>
-                <option value="America/Los_Angeles">America/Los_Angeles</option>
-                <option value="Europe/London">Europe/London</option>
-                <option value="Europe/Berlin">Europe/Berlin</option>
-                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                {timezoneOptions.map((tz) => (
+                  <option key={tz.value} value={tz.value}>
+                    {tz.label}
+                  </option>
+                ))}
               </Select>
             </FormField>
 

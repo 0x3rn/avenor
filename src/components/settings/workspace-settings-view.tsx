@@ -15,6 +15,7 @@ import {
 } from "@avenor/ui";
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { useTimezoneOptions } from "@/lib/timezones";
 
 export interface WorkspaceSettingsViewProps {
   governance: WorkspaceGovernanceDetails;
@@ -33,6 +34,7 @@ export function WorkspaceSettingsView({
   const [defaultTimezone, setDefaultTimezone] = React.useState(
     governance.workspace.defaultTimezone,
   );
+  const timezoneOptions = useTimezoneOptions(defaultTimezone);
   const [defaultCurrency, setDefaultCurrency] = React.useState(
     governance.workspace.defaultCurrency,
   );
@@ -180,12 +182,11 @@ export function WorkspaceSettingsView({
                 disabled={!canUpdateWorkspace}
                 onChange={(e) => setDefaultTimezone(e.target.value)}
               >
-                <option value="UTC">UTC</option>
-                <option value="America/New_York">America/New_York</option>
-                <option value="America/Los_Angeles">America/Los_Angeles</option>
-                <option value="Europe/London">Europe/London</option>
-                <option value="Europe/Berlin">Europe/Berlin</option>
-                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                {timezoneOptions.map((tz) => (
+                  <option key={tz.value} value={tz.value}>
+                    {tz.label}
+                  </option>
+                ))}
               </Select>
             </FormField>
 

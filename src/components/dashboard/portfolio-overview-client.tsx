@@ -39,6 +39,7 @@ import type {
   PortfolioDatePreset,
   WorkspacePortfolioOverviewDto,
 } from "@/lib/reports/portfolio-service";
+import { formatTimezoneWithOffset } from "@/lib/timezones";
 
 export interface PortfolioOverviewClientProps {
   initialOverview: WorkspacePortfolioOverviewDto;
@@ -153,7 +154,8 @@ export function PortfolioOverviewClient({
         badges={
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="indigo">
-              {governance.workspace.defaultTimezone} • {governance.workspace.defaultCurrency}
+              {formatTimezoneWithOffset(governance.workspace.defaultTimezone)} •{" "}
+              {governance.workspace.defaultCurrency}
             </Badge>
             <Badge tone="signal" data-testid="portfolio-date-window-badge">
               {overview.dateWindow.startDate} → {overview.dateWindow.endDate} (
@@ -838,7 +840,7 @@ export function PortfolioOverviewClient({
               <div className="flex items-center justify-between border-b border-[#DFE6F0] pb-2">
                 <dt className="text-[#64748B]">Reporting timezone</dt>
                 <dd className="font-medium text-[#17243A] tabular-nums">
-                  {governance.workspace.defaultTimezone}
+                  {formatTimezoneWithOffset(governance.workspace.defaultTimezone)}
                 </dd>
               </div>
               <div className="flex items-center justify-between border-b border-[#DFE6F0] pb-2">

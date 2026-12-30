@@ -18,6 +18,7 @@ import { ArrowRight, CheckCircle2, FolderKanban, Globe, Layers, ShieldCheck } fr
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { useTimezoneOptions } from "@/lib/timezones";
 
 export interface OnboardingFlowProps {
   governance: WorkspaceGovernanceDetails;
@@ -35,6 +36,7 @@ export function OnboardingFlow({
   // Step 1: Workspace Identity
   const [workspaceName, setWorkspaceName] = React.useState(governance.workspace.name);
   const [timezone, setTimezone] = React.useState(governance.workspace.defaultTimezone);
+  const timezoneOptions = useTimezoneOptions(timezone);
   const [currency, setCurrency] = React.useState(governance.workspace.defaultCurrency);
   const [savingWorkspace, setSavingWorkspace] = React.useState(false);
   const [workspaceSavedMessage, setWorkspaceSavedMessage] = React.useState<string | null>(null);
@@ -340,12 +342,11 @@ export function OnboardingFlow({
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
                 >
-                  <option value="UTC">UTC</option>
-                  <option value="America/New_York">America/New_York</option>
-                  <option value="America/Los_Angeles">America/Los_Angeles</option>
-                  <option value="Europe/London">Europe/London</option>
-                  <option value="Europe/Berlin">Europe/Berlin</option>
-                  <option value="Asia/Tokyo">Asia/Tokyo</option>
+                  {timezoneOptions.map((tz) => (
+                    <option key={tz.value} value={tz.value}>
+                      {tz.label}
+                    </option>
+                  ))}
                 </Select>
               </FormField>
 
